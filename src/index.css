@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson: #d91e18;
+  --color-crimson-deep: #a81410;
+  --color-crimson-bright: #ef2c25;
+  --color-charcoal: #111111;
+  --color-charcoal-elevated: #171716;
+  --color-charcoal-panel: #1f1f1d;
+  --color-paper: #f4f1ea;
+  --color-paper-elevated: #faf8f4;
+  --color-ink: #141413;
+  --color-ink-muted: #57544f;
+  --color-ash: #b8b4ac;
+  --color-ash-dim: #8a867e;
+
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --bg-dark: #111111;
+  --bg-dark-elevated: #171716;
+  --bg-paper: #f4f1ea;
+  --bg-paper-elevated: #faf8f4;
+  --accent-red: #d91e18;
+  --accent-red-deep: #a81410;
+  --ink-light: #ffffff;
+  --ink-paper: #141413;
+  --ink-muted-dark: #b8b4ac;
+  --ink-muted-light: #57544f;
+  --rule-dark: rgba(255, 255, 255, 0.12);
+  --rule-light: rgba(20, 20, 19, 0.14);
+  --rail-width: 64px;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: var(--bg-paper);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--bg-dark);
+}
+
+/* Balanced display headings with zero orphan lines */
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Precision hairline drafting rules */
+.rule-dark {
+  border-color: var(--rule-dark);
+}
+
+.rule-light {
+  border-color: var(--rule-light);
+}
+
+/* 3D Isometric hero perspective container */
+.hero-perspective {
+  perspective: 1600px;
+  perspective-origin: 50% 48%;
+}
+
+.hero-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom scrollbar aligned with editorial palette */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3936;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d91e18;
+}
+
+/* Crisp editorial focus ring */
+:focus-visible {
+  outline: 2px solid #d91e18;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle horizontal marquee for editorial chapter transitions */
+@keyframes editorial-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-editorial-marquee {
+  animation: editorial-marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-marquee {
+    animation: none;
+  }
+}
