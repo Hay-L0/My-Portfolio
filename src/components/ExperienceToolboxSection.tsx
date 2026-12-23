@@ -56,8 +56,8 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
               {EXPERIENCE_LEDGER.map((item, idx) => (
                 <article
                   key={item.index}
-                  data-reveal
-                  data-reveal-delay={idx * 60}
+                  data-reveal="left"
+                  data-reveal-delay={idx * 80}
                   className="border border-white/12 bg-[#141413]/85 p-6 sm:p-7"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#B8B4AC]">
@@ -95,7 +95,7 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
             {/* Right Rail: Education & All 6 Certifications Grid */}
             <aside className="flex flex-col gap-6 lg:col-span-5">
               <div
-                data-reveal
+                data-reveal="right"
                 className="border border-white/12 bg-[#171716]/90 p-6"
               >
                 <div className="flex items-center gap-2 text-xs text-[#D91E18]">
@@ -112,7 +112,7 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
               </div>
 
               <div
-                data-reveal
+                data-reveal="push"
                 className="flex-1 border border-white/12 bg-[#141413]/85 p-6"
               >
                 <div className="flex items-center justify-between">
@@ -180,11 +180,14 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
           </div>
 
           {/* Interactive Solar System Component */}
-          <SkillSolarSystem onSelectProject={onOpenProject} />
+          <div data-reveal="push">
+            <SkillSolarSystem onSelectProject={onOpenProject} />
+          </div>
 
           {/* Complete Verified Skills Matrix — Open by Default (Zero Hidden Gaps) */}
           <div
-            data-reveal
+            data-reveal="push"
+            data-reveal-delay="80"
             className="mt-10 grid grid-cols-1 gap-px border border-white/12 bg-white/12 md:grid-cols-2 lg:grid-cols-5"
           >
             {TOOLBOX_GROUPS.map((group) => (

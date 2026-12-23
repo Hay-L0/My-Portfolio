@@ -67,8 +67,8 @@ export function PracticeSection() {
             return (
               <div
                 key={pillar.index}
-                data-reveal
-                data-reveal-delay={idx * 60}
+                data-reveal="push"
+                data-reveal-delay={idx * 70}
                 className={`flex flex-col justify-between py-8 md:py-9 ${
                   isRightCol ? 'md:border-l md:border-[#141413]/14 md:pl-10' : 'md:pr-10'
                 } ${isBottomRow ? 'md:border-t md:border-[#141413]/14' : ''}`}
@@ -107,7 +107,7 @@ export function PracticeSection() {
 
         {/* Delivery Cadence Strip */}
         <div
-          data-reveal
+          data-reveal="push"
           className="mt-4 grid grid-cols-1 gap-px border border-[#141413]/15 bg-[#141413]/15 sm:grid-cols-2 lg:grid-cols-4"
         >
           {WORKFLOW_STEPS.map((step) => (

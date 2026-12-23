@@ -1,4 +1,4 @@
-import { animate, stagger } from 'animejs';
+import { animate, stagger, type AnimationParams } from 'animejs';
 
 export const EDITORIAL_EASE = 'cubicBezier(0.16, 1, 0.3, 1)';
 export const MECHANICAL_EASE = 'cubicBezier(0.25, 1, 0.5, 1)';
@@ -9,62 +9,174 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
- * Reliable scroll reveal using IntersectionObserver to trigger crisp Anime.js v5
- * compositor entrances. Content starts readable and is NEVER trapped invisible.
+ * Registers Anime.js v5 scroll-driven reveals and continuous zoom parallax.
+ * Uses direct passive scroll + rAF seeking for `zoom` and IntersectionObserver
+ * for one-shot reveals so every effect works reliably across phones, laptops,
+ * desktops, and embedded iframes.
  */
 export function registerSectionReveals(container: HTMLElement | null) {
-  if (!container || prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
-    return () => {};
-  }
+  if (!container || prefersReducedMotion()) return () => {};
 
   const targets = Array.from(container.querySelectorAll<HTMLElement>('[data-reveal]'));
-  const anims: ReturnType<typeof animate>[] = [];
-  const revealed = new WeakSet<HTMLElement>();
+  const cleanups: Array<() => void> = [];
+  const zoomItems: Array<{
+    el: HTMLElement;
+    frameEl: HTMLElement;
+    anim: ReturnType<typeof animate>;
+    duration: number;
+    current: number;
+  }> = [];
 
-  // Prepare subtle initial offset without hiding content completely
   targets.forEach((el) => {
-    el.style.transform = 'translate3d(0, 18px, 0)';
-    el.style.opacity = '0.92';
-  });
+    const mode = el.dataset.reveal || 'rise';
+    const delayVal = Math.min(Number(el.dataset.revealDelay ?? 0), 260);
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target as HTMLElement;
-        if (revealed.has(el)) return;
-        revealed.add(el);
-        observer.unobserve(el);
-
-        const delayVal = Number(el.dataset.revealDelay ?? 0);
-        const anim = animate(el, {
-          opacity: [0.35, 1],
-          translateY: [22, 0],
-          duration: 620,
-          delay: Math.min(delayVal, 240),
-          ease: EDITORIAL_EASE,
-        });
-        anims.push(anim);
+    // Continuous scroll-scrubbed push-in parallax for images / visual frames
+    if (mode === 'zoom') {
+      const anim = animate(el, {
+        scale: [1.07, 1.15],
+        translateY: [-5, 6],
+        duration: 1000,
+        ease: 'linear',
+        autoplay: false,
       });
-    },
-    { threshold: 0.04, rootMargin: '0px 0px -24px 0px' }
-  );
+      const frameEl = el.parentElement ?? el;
+      zoomItems.push({
+        el,
+        frameEl,
+        anim,
+        duration: anim.duration || 1000,
+        current: 0,
+      });
 
-  targets.forEach((el) => observer.observe(el));
+      cleanups.push(() => {
+        try {
+          anim.revert();
+        } catch {
+          // Safe cleanup
+        }
+      });
+      return;
+    }
 
-  return () => {
-    observer.disconnect();
-    anims.forEach((a) => {
+    // One-shot crisp push-in / directional reveals powered by Anime.js
+    let triggered = false;
+    const fromTransform: AnimationParams =
+      mode === 'push'
+        ? { scale: [0.92, 1], translateY: [26, 0] }
+        : mode === 'left'
+        ? { translateX: [-28, 0], translateY: [0, 0] }
+        : mode === 'right'
+        ? { translateX: [28, 0], translateY: [0, 0] }
+        : { translateY: [24, 0] };
+
+    if (mode === 'push') {
+      el.style.transform = 'translate3d(0, 20px, 0) scale(0.95)';
+    } else if (mode === 'left') {
+      el.style.transform = 'translate3d(-20px, 0, 0)';
+    } else if (mode === 'right') {
+      el.style.transform = 'translate3d(20px, 0, 0)';
+    } else {
+      el.style.transform = 'translate3d(0, 18px, 0)';
+    }
+    el.style.opacity = '0.88';
+
+    let activeAnim: ReturnType<typeof animate> | null = null;
+    const runReveal = () => {
+      if (triggered) return;
+      triggered = true;
+      activeAnim = animate(el, {
+        opacity: [0.35, 1],
+        ...fromTransform,
+        duration: mode === 'push' ? 700 : 620,
+        delay: delayVal,
+        ease: EDITORIAL_EASE,
+      });
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            runReveal();
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+    );
+    io.observe(el);
+
+    // If element is already inside viewport on mount, play immediately
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
+      runReveal();
+      io.disconnect();
+    }
+
+    cleanups.push(() => {
+      io.disconnect();
       try {
-        a.revert();
+        activeAnim?.revert();
       } catch {
         // Safe cleanup
       }
-    });
-    targets.forEach((el) => {
       el.style.transform = '';
       el.style.opacity = '';
     });
+  });
+
+  // Shared rAF loop for continuous scroll-linked zoom parallax
+  if (zoomItems.length > 0) {
+    let rafId = 0;
+
+    const tickZoom = () => {
+      const vh = window.innerHeight || 1;
+      let keepGoing = false;
+
+      zoomItems.forEach((item) => {
+        const rect = item.frameEl.getBoundingClientRect();
+        const span = vh + rect.height;
+        const target = span > 0 ? Math.max(0, Math.min(1, (vh - rect.top) / span)) : 0;
+        const delta = target - item.current;
+
+        if (Math.abs(delta) > 0.0008) {
+          item.current += delta * 0.18;
+          keepGoing = true;
+        } else {
+          item.current = target;
+        }
+        item.anim.seek(item.duration * item.current);
+      });
+
+      rafId = keepGoing ? window.requestAnimationFrame(tickZoom) : 0;
+    };
+
+    const scheduleZoom = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(tickZoom);
+    };
+
+    // Snap immediately on mount
+    zoomItems.forEach((item) => {
+      const rect = item.frameEl.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const span = vh + rect.height;
+      item.current = span > 0 ? Math.max(0, Math.min(1, (vh - rect.top) / span)) : 0;
+      item.anim.seek(item.duration * item.current);
+    });
+
+    window.addEventListener('scroll', scheduleZoom, { passive: true });
+    window.addEventListener('resize', scheduleZoom, { passive: true });
+
+    cleanups.push(() => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleZoom);
+      window.removeEventListener('resize', scheduleZoom);
+    });
+  }
+
+  return () => {
+    cleanups.forEach((fn) => fn());
   };
 }
 

@@ -44,7 +44,7 @@ export function AboutContactSection() {
       >
         <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
           <div
-            data-reveal
+            data-reveal="push"
             className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12"
           >
             <div className="lg:col-span-4">
@@ -108,7 +108,7 @@ export function AboutContactSection() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
-          <div data-reveal className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <div data-reveal="push" className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs tabular-nums text-[#D91E18]">
                 07 · Contact

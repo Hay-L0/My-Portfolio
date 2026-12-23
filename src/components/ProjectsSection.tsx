@@ -139,10 +139,11 @@ export function ProjectsSection({
               aria-label={`Open case study: ${featured.title}`}
             >
               <img
+                data-reveal="zoom"
                 src={featured.image}
                 alt={featured.imageAlt}
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="h-full w-full object-cover will-change-transform"
               />
               <div
                 aria-hidden="true"
@@ -157,7 +158,10 @@ export function ProjectsSection({
               </div>
             </button>
 
-            <div className="flex flex-col justify-between bg-[#141413]/75 p-6 border border-white/12 lg:col-span-5 lg:p-7">
+            <div
+              data-reveal="right"
+              className="flex flex-col justify-between border border-white/12 bg-[#141413]/75 p-6 lg:col-span-5 lg:p-7"
+            >
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#B8B4AC]">
                   <span className="font-mono tabular-nums text-[#D91E18]">{featured.index}</span>
@@ -228,8 +232,8 @@ export function ProjectsSection({
             {secondary.map((project, idx) => (
               <article
                 key={project.id}
-                data-reveal
-                data-reveal-delay={idx * 60}
+                data-reveal="push"
+                data-reveal-delay={idx * 70}
                 className="group flex flex-col justify-between border border-white/12 bg-[#141413]/80 transition-colors duration-200 hover:border-white/25"
               >
                 <div>
@@ -240,11 +244,12 @@ export function ProjectsSection({
                     aria-label={`Open case study: ${project.title}`}
                   >
                     <img
+                      data-reveal="zoom"
                       src={project.image}
                       alt={project.imageAlt}
                       referrerPolicy="no-referrer"
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      className="h-full w-full object-cover will-change-transform"
                     />
                     <div
                       aria-hidden="true"
