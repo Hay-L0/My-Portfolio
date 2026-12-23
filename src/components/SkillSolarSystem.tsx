@@ -29,9 +29,9 @@ const RING_RADII: Record<1 | 2 | 3, number> = {
 };
 
 const RING_SPEEDS: Record<1 | 2 | 3, number> = {
-  1: 0.22, // rad/sec (innermost faster)
-  2: -0.145, // counter-rotating middle ring
-  3: 0.095, // outer slow ring
+  1: 0.56, // rad/sec (lively inner ring at 1x)
+  2: -0.36, // counter-rotating middle ring
+  3: 0.24, // steady outer ring
 };
 
 const RING_LABELS: Record<1 | 2 | 3, string> = {

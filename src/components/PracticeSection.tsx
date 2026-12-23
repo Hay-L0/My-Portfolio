@@ -7,10 +7,10 @@ import { attachScrollScrub, prefersReducedMotion, registerSectionReveals } from 
 const PILLAR_ICONS = [Hierarchy2, Data2, Code1, CpuCharge];
 
 const WORKFLOW_STEPS = [
-  { num: '01', title: 'Model & Contract', note: 'Define typed schemas, JSON APIs & access roles upfront.' },
-  { num: '02', title: 'Component Architecture', note: 'Build responsive React / Next.js UI from shared tokens.' },
-  { num: '03', title: 'Service & AI Resilience', note: 'Wire FastAPI / Spring Boot endpoints and fallback guards.' },
-  { num: '04', title: 'Verify & Iterate', note: 'Test request flows, mobile parity & accessibility cleanly.' },
+  { num: '01', title: 'Model & Contract', note: 'Schemas, JSON APIs & roles upfront.' },
+  { num: '02', title: 'Component Build', note: 'Token-driven React & Next.js UI.' },
+  { num: '03', title: 'Service & Fallbacks', note: 'FastAPI / Spring Boot with guards.' },
+  { num: '04', title: 'Verify & Ship', note: 'API checks, mobile & a11y parity.' },
 ];
 
 export function PracticeSection() {
@@ -170,12 +170,12 @@ export function PracticeSection() {
               id="practice-heading"
               className="heading-balance mt-2.5 font-display text-[clamp(2rem,3.6vw,3.15rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#141413]"
             >
-              Systems thinking applied across interface, API, and model layers
+              Systems thinking across UI, API, and AI
             </h2>
           </div>
 
-          <p className="max-w-[46ch] font-serif text-base leading-[1.6] text-[#57544F] lg:col-span-5 lg:text-lg">
-            Engineering quality shows up in clarity of structure, restraint in complexity, and how predictably an interface behaves under real conditions.
+          <p className="max-w-[38ch] font-serif text-base leading-[1.6] text-[#57544F] lg:col-span-5 lg:text-lg">
+            Clarity in structure, restraint in complexity, predictable behavior.
           </p>
         </div>
 

@@ -9,29 +9,14 @@ import {
   Sms,
   TickCircle,
 } from 'iconsax-reactjs';
-import { EDUCATION, IDENTITY } from '../data/portfolio';
+import { IDENTITY } from '../data/portfolio';
 import { attachScrollScrub, prefersReducedMotion, registerSectionReveals } from '../utils/motion';
-import { MonogramUF } from './MonogramUF';
-
-const QUOTE_WORDS: Array<{ text: string; accent?: boolean }> = [
-  { text: '“Maintainable', accent: true },
-  { text: 'implementation' },
-  { text: 'and' },
-  { text: 'practical', accent: true },
-  { text: 'user' },
-  { text: 'experiences' },
-  { text: 'belong' },
-  { text: 'to' },
-  { text: 'the' },
-  { text: 'same' },
-  { text: 'craft.”', accent: true },
-];
+import { ChapterPortal } from './ChapterPortal';
+import { AboutKineticStage } from './AboutKineticStage';
+import { FooterFarewell } from './FooterFarewell';
 
 export function AboutContactSection() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const aboutRef = useRef<HTMLElement | null>(null);
-  const quoteRef = useRef<HTMLQuoteElement | null>(null);
-  const quoteRuleRef = useRef<HTMLDivElement | null>(null);
   const contactRef = useRef<HTMLElement | null>(null);
   const shutterRef = useRef<HTMLDivElement | null>(null);
   const watermarkRef = useRef<HTMLDivElement | null>(null);
@@ -40,42 +25,6 @@ export function AboutContactSection() {
 
   useEffect(() => {
     return registerSectionReveals(containerRef.current);
-  }, []);
-
-  // About Monograph: word-by-word editorial ink sweep across the pull-quote
-  useEffect(() => {
-    if (prefersReducedMotion() || !aboutRef.current || !quoteRef.current) return;
-
-    const words = Array.from(quoteRef.current.querySelectorAll<HTMLElement>('[data-quote-word]'));
-    const tl = createTimeline({
-      autoplay: false,
-      defaults: { ease: 'linear' },
-    });
-
-    if (quoteRuleRef.current) {
-      tl.add(quoteRuleRef.current, { scaleX: [0.05, 1], duration: 920 }, 0);
-    }
-
-    words.forEach((word, idx) => {
-      const isAccent = word.dataset.accent === 'true';
-      const start = Math.round((idx / Math.max(1, words.length)) * 760);
-      tl.add(
-        word,
-        {
-          opacity: [0.22, 1],
-          translateY: [8, 0],
-          color: isAccent ? ['#57544F', '#D91E18'] : ['#8A867E', '#141413'],
-          duration: 210,
-        },
-        start
-      );
-    });
-
-    return attachScrollScrub(quoteRef.current, tl, {
-      startViewportRatio: 0.92,
-      endViewportRatio: 0.36,
-      damping: 0.16,
-    });
   }, []);
 
   // Contact Closing: stepped crimson shutter slide + monumental watermark glide
@@ -148,95 +97,36 @@ export function AboutContactSection() {
   };
 
   return (
-    <div ref={containerRef} className="relative z-10 lg:pr-16">
-      {/* ABOUT MONOGRAPH */}
-      <section
-        id="about"
-        ref={aboutRef}
-        aria-labelledby="about-heading"
-        className="bg-[#F4F1EA] py-16 text-[#141413] sm:py-20"
-      >
-        <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
-          <div
-            data-reveal="push"
-            className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12"
-          >
-            <div className="lg:col-span-4">
-              <p className="font-mono text-xs tabular-nums text-[#D91E18]">
-                06 · About
-              </p>
-              <h2
-                id="about-heading"
-                className="heading-balance mt-2.5 font-display text-[clamp(2rem,3.4vw,2.85rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#141413]"
-              >
-                Engineering with editorial discipline
-              </h2>
+    <div ref={containerRef} className="relative z-10">
+      <ChapterPortal
+        variant="diagonal"
+        chapterNumber="06"
+        label="About"
+        fromLabel="Toolbox"
+        coverWord={['MA', 'KE.']}
+        tagline="Live signal. Four acts of craft."
+        meta="Builder · Systems · Intelligence · Umar"
+      />
 
-              <dl className="mt-6 divide-y divide-[#141413]/14 border-y border-[#141413]/14 text-xs">
-                <div className="flex justify-between gap-4 py-2.5">
-                  <dt className="text-[#57544F]">Base</dt>
-                  <dd className="font-medium text-[#141413]">{IDENTITY.location}</dd>
-                </div>
-                <div className="flex justify-between gap-4 py-2.5">
-                  <dt className="text-[#57544F]">Availability</dt>
-                  <dd className="font-medium text-[#141413]">{IDENTITY.availability}</dd>
-                </div>
-                <div className="flex justify-between gap-4 py-2.5">
-                  <dt className="text-[#57544F]">Current Role</dt>
-                  <dd className="font-medium text-[#141413]">SWE Intern, HPE</dd>
-                </div>
-                <div className="flex justify-between gap-4 py-2.5">
-                  <dt className="text-[#57544F]">Degree</dt>
-                  <dd className="font-medium text-[#141413]">B.Tech. CS (In Progress)</dd>
-                </div>
-              </dl>
-            </div>
+      {/* 06 · ABOUT — Replaced completely with live interactive Anime.js 4-act stage */}
+      <AboutKineticStage />
 
-            <div className="flex flex-col justify-between gap-6 text-[16px] leading-[1.75] text-[#2B2926] lg:col-span-8">
-              <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.82] first-letter:text-[#D91E18]">
-                {IDENTITY.description} {IDENTITY.summaryLong}
-              </p>
-              <p>
-                Currently pursuing a B.Tech. in Computer Science at {EDUCATION.institution} while contributing to backend REST services as a Software Engineering Intern at Hewlett Packard Enterprise, I balance enterprise engineering fundamentals with hands-on full-stack product builds like Coachify and The 5th Avenue.
-              </p>
+      <ChapterPortal
+        variant="accordion"
+        chapterNumber="07"
+        label="Contact"
+        fromLabel="About"
+        coverWord={['TA', 'LK.']}
+        tagline="Let’s build something durable."
+        meta="Lagos · Open to Remote · Direct Links"
+      />
 
-              {/* Scroll-Scrubbed Word-by-Word Ink Sweep Pull Quote */}
-              <div className="relative border-y border-[#141413]/15 py-6">
-                <div
-                  ref={quoteRuleRef}
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] origin-left bg-[#D91E18] will-change-transform"
-                  style={{ transform: 'scaleX(0.05)' }}
-                />
-                <blockquote
-                  ref={quoteRef}
-                  className="flex flex-wrap gap-x-2 gap-y-1 font-serif text-xl italic leading-snug sm:text-2xl lg:text-[26px]"
-                >
-                  {QUOTE_WORDS.map((word, idx) => (
-                    <span
-                      key={`${word.text}-${idx}`}
-                      data-quote-word
-                      data-accent={word.accent ? 'true' : 'false'}
-                      className={`inline-block will-change-transform ${
-                        word.accent ? 'font-medium text-[#D91E18]' : 'text-[#141413]'
-                      }`}
-                    >
-                      {word.text}
-                    </span>
-                  ))}
-                </blockquote>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT CLOSING COMPOSITION */}
+      {/* 07 · CONTACT CLOSING COMPOSITION */}
       <section
         id="contact"
         ref={contactRef}
         aria-labelledby="contact-heading"
-        className="relative overflow-hidden border-t border-white/12 bg-[#111111] py-16 text-white sm:py-24"
+        className="relative overflow-hidden border-t border-white/12 bg-[#111111] py-16 text-white sm:py-24 lg:pr-16"
       >
         {/* Monumental counter-parallax UF watermark */}
         <div
@@ -268,10 +158,10 @@ export function AboutContactSection() {
                 id="contact-heading"
                 className="heading-balance mt-2.5 font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white will-change-transform"
               >
-                Open to thoughtful engineering work and remote collaboration.
+                Open to engineering roles &amp; remote builds.
               </h2>
-              <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.65] text-[#D8D4CC]">
-                Reach out directly by email or phone, explore code on GitHub, or download the verified PDF resume.
+              <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.6] text-[#D8D4CC]">
+                Email, call, browse GitHub, or download my CV.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -364,22 +254,7 @@ export function AboutContactSection() {
             </div>
           </div>
 
-          <footer className="mt-14 flex flex-col items-start justify-between gap-6 border-t border-white/12 pt-6 text-xs text-[#B8B4AC] sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
-              <MonogramUF size={24} animateOnMount={false} className="text-white" />
-              <span>
-                © {new Date().getFullYear()} {IDENTITY.name} · {IDENTITY.location}.
-              </span>
-            </div>
-
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="cursor-pointer font-mono text-xs text-white underline-offset-4 transition-colors hover:text-[#D91E18] hover:underline"
-            >
-              Back to top
-            </button>
-          </footer>
+          <FooterFarewell onBackToTop={scrollToTop} />
         </div>
       </section>
     </div>

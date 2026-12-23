@@ -4,9 +4,11 @@
  */
 
 import { useCallback, useState } from 'react';
+import { TechBootIntro } from './components/TechBootIntro';
 import { GlobalGeometricField } from './components/GlobalGeometricField';
 import { NavigationRail } from './components/NavigationRail';
 import { HeroInstallation } from './components/HeroInstallation';
+import { ChapterPortal } from './components/ChapterPortal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { PracticeSection } from './components/PracticeSection';
 import { ChapterCurtain } from './components/ChapterCurtain';
@@ -30,6 +32,9 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full bg-[#111111] text-[#F4F1EA]">
+      {/* Jarvis-inspired Anime.js HUD Opening Boot Sequence */}
+      <TechBootIntro />
+
       {/* Accessible Skip Link */}
       <a
         href="#projects"
@@ -47,9 +52,27 @@ export default function App() {
       {/* Main Scrollable Editorial Monograph */}
       <main className="relative z-10 w-full">
         <HeroInstallation />
+        <ChapterPortal
+          variant="blinds"
+          chapterNumber="02"
+          label="Projects"
+          fromLabel="Hero"
+          coverWord={['SH', 'IP.']}
+          tagline="Ideas turned into shipped systems."
+          meta="Coachify · The 5th Avenue · Spring Boot · Portfolio"
+        />
         <ProjectsSection
           externalProjectId={externalProjectId}
           onClearExternalProject={clearExternalProject}
+        />
+        <ChapterPortal
+          variant="guillotine"
+          chapterNumber="03"
+          label="Practice"
+          fromLabel="Projects"
+          coverWord={['CRA', 'FT.']}
+          tagline="Clarity across interface, API, and model."
+          meta="Architecture · REST · RAG · Security"
         />
         <PracticeSection />
         <ChapterCurtain />

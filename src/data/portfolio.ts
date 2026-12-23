@@ -77,11 +77,11 @@ export const IDENTITY = {
   name: 'Umar Fadahunsi',
   shortMark: 'UF',
   role: 'Frontend & Software Engineer',
-  headline: 'Building digital products at the intersection of engineering and experience.',
+  headline: 'Building digital products where engineering meets experience.',
   description:
-    'Frontend & Software Engineer with hands-on experience building responsive web applications, RESTful services and full-stack products using React, Next.js, TypeScript, Java and Python.',
+    'Frontend & Software Engineer crafting responsive web apps, REST APIs, and full-stack products with React, Next.js, TypeScript, Java, and Python.',
   summaryLong:
-    'Experienced in frontend development, API integration, database-backed applications and AI-powered features, with a focus on maintainable implementation and practical user experiences.',
+    'Focused on maintainable architecture, reliable API integration, and practical user experiences.',
   location: 'Lagos, Nigeria',
   availability: 'Open to Remote',
   phone: '+234 701 707 8692',
@@ -97,7 +97,6 @@ export const IDENTITY = {
 export const EDUCATION = {
   institution: 'Bells University of Technology, Ota, Nigeria',
   degree: 'B.Tech. Computer Science',
-  status: 'In Progress',
 };
 
 export const CERTIFICATIONS: CertificationItem[] = [
@@ -131,27 +130,27 @@ export const CERTIFICATIONS: CertificationItem[] = [
 export const HERO_METAPHOR = {
   title: 'The Layered Architectural Datum',
   rationale:
-    'Rather than an arbitrary decorative object, the hero is an isometric four-plane product stack—infrastructure plinth, system logic bus, interaction aperture, and editorial surface. Scrolling unlocks the unified monolith into its constituent engineering layers, illustrating how durable systems resolve into calm user experience.',
+    'Four stacked planes — infrastructure, logic, interaction, and surface. Scroll to open the monolith.',
   phases: [
     {
       number: '01',
       label: 'Monolith',
-      summary: 'One unified product silhouette perceived by the end user.',
+      summary: 'Unified product silhouette.',
     },
     {
       number: '02',
       label: 'Stratification',
-      summary: 'Interfaces, motion frames, and system logic separate along aligned axes.',
+      summary: 'Layers separate along aligned axes.',
     },
     {
       number: '03',
       label: 'Deconstruction',
-      summary: 'Internal registration grids, traces, and typography become inspectable.',
+      summary: 'Grids, traces, and frames revealed.',
     },
     {
       number: '04',
       label: 'Resolve',
-      summary: 'Components settle into an ordered editorial frame leading into selected work.',
+      summary: 'Order before selected work.',
     },
   ],
 };
@@ -161,26 +160,26 @@ export const PROJECTS: ProjectEntry[] = [
     id: 'coachify',
     index: '01',
     title: 'Coachify',
-    subtitle: 'Full-stack career-development platform with Jabari, a RAG-powered AI interview coach',
-    discipline: 'Full-Stack · AI Application Development',
+    subtitle: 'Career-development platform with Jabari, a RAG AI interview coach',
+    discipline: 'Full-Stack · AI Apps',
     status: 'In Development',
     year: '2026',
     featured: true,
     image: '/src/assets/images/project_ai_product_1797965467980.jpg',
     imageAlt:
       'Fine art studio photograph of stacked optical glass prisms refracting warm ivory and saturated crimson planes of light',
-    figureCaption: 'Fig. 01 — Editorial representation of Coachify’s multi-stage AI interview & career pipeline.',
+    figureCaption: 'Fig. 01 — Coachify AI interview & career pipeline.',
     overview:
-      'A career-development platform bringing resume creation, AI-assisted cover letters, interview practice, and job-readiness guidance together inside one unified application.',
+      'Unifies resume creation, AI cover letters, interview practice, and job-readiness guidance in one web app.',
     motivation:
-      'Job seekers often fragment their preparation across disconnected document tools, generic question banks, and one-off chat prompts. Coachify unifies session-aware practice with practical fallback reliability.',
+      'Replaces scattered prep tools with session-aware coaching and resilient fallbacks.',
     contribution:
-      'Full-Stack & AI Application Developer: designed and implemented the Next.js/TypeScript client, Python FastAPI backend, Jabari RAG interview engine, provider-fallback architecture, and job-insight REST endpoints.',
+      'Built the Next.js client, FastAPI backend, Jabari RAG engine, provider fallbacks, and job-insight endpoints.',
     features: [
-      { label: 'Jabari AI interview coach using Python, FastAPI & RAG for session context', state: 'In Development' },
-      { label: 'Provider-fallback and predefined-question fallback for uninterrupted interview flow', state: 'In Development' },
-      { label: 'Simulated job-insight guidance on trends, skills & readiness via REST APIs', state: 'In Development' },
-      { label: 'Unified resume creation and AI-assisted cover letter workflows', state: 'In Development' },
+      { label: 'Jabari AI coach via Python, FastAPI & RAG', state: 'In Development' },
+      { label: 'Provider & predefined-question interview fallbacks', state: 'In Development' },
+      { label: 'Simulated job-insight APIs on skills & readiness', state: 'In Development' },
+      { label: 'Resume creation & AI cover letter flows', state: 'In Development' },
     ],
     stack: [
       'Next.js',
@@ -194,124 +193,123 @@ export const PROJECTS: ProjectEntry[] = [
       'PostgreSQL',
     ],
     architecture:
-      'Next.js and React TypeScript frontend communicating with a Python FastAPI service over REST APIs. Jabari retrieves session context through a RAG pipeline backed by PostgreSQL before generating interview prompts and follow-ups via the Gemini API, guarded by provider and static-question fallbacks.',
+      'Next.js/TypeScript client calling FastAPI REST endpoints. Jabari pulls PostgreSQL session context via RAG before prompting Gemini with fallback guards.',
     architectureSteps: ['Next.js Client', 'FastAPI REST', 'RAG Context', 'Gemini API', 'Fallback Guard'],
     challenges:
-      'Preserving conversational continuity across multi-turn interview sessions while preventing upstream LLM outages or rate limits from stalling the user mid-interview.',
+      'Keeping multi-turn interview sessions flowing even when an AI provider fails or rate-limits.',
     tradeoffs:
-      'Implemented deterministic predefined-question fallbacks alongside model-provider fallback so session flow remains reliable when an AI provider is unavailable, and scoped job-insight views explicitly as simulated guidance during active development.',
+      'Paired provider fallbacks with deterministic question banks; job-insight guidance is explicitly labeled as simulated.',
     repoUrl: 'https://github.com/Hay-L0/Coachify',
     verificationNote:
-      'Active development project documented directly from Umar Fadahunsi’s resume. Job-insight guidance is explicitly presented as simulated data.',
+      'Active build from Umar Fadahunsi’s resume. Job-insight data is simulated.',
   },
   {
     id: 'the-5th-avenue',
     index: '02',
     title: 'The 5th Avenue',
-    subtitle: 'Responsive university media platform uniting video, campus conversations & entertainment',
-    discipline: 'Full-Stack · Content & RBAC Platform',
+    subtitle: 'University media platform for video, conversations & entertainment',
+    discipline: 'Full-Stack · RBAC',
     status: 'In Development',
     year: '2026',
     featured: false,
     image: '/src/assets/images/project_web_platform_1797965466203.jpg',
     imageAlt:
       'Minimalist studio photograph of a matte black desk display showing an abstract charcoal, ivory, and crimson Swiss grid',
-    figureCaption: 'Fig. 02 — Editorial plate representing The 5th Avenue’s modular public and admin interfaces.',
+    figureCaption: 'Fig. 02 — Modular public & admin surfaces for The 5th Avenue.',
     overview:
-      'A responsive university media platform combining video content, campus conversations, and student-led entertainment in one cohesive digital experience with dedicated administrative controls.',
+      'Brings video, campus discussions, and student entertainment together with role-protected admin tools.',
     motivation:
-      'Campus media and student initiatives are frequently scattered across social feeds with no central archive or structured editorial submission workflow. The 5th Avenue creates a durable home for discovery and governance.',
+      'Gives campus media a central archive and clean editorial submission workflow.',
     contribution:
-      'Full-Stack Developer: building both public-facing content discovery views and protected administrative dashboards powered by Supabase database-driven roles and PostgreSQL.',
+      'Building public discovery views and Supabase-backed admin workflows on PostgreSQL.',
     features: [
-      { label: 'Responsive public-facing media discovery experience across mobile & desktop', state: 'In Development' },
-      { label: 'Administrative dashboard for centralised content management', state: 'In Development' },
-      { label: 'Supabase-backed database-driven roles & protected workflows', state: 'In Development' },
-      { label: 'Student applications and community submission pipelines', state: 'In Development' },
+      { label: 'Responsive public media discovery', state: 'In Development' },
+      { label: 'Centralised content admin dashboard', state: 'In Development' },
+      { label: 'Database-driven roles via Supabase', state: 'In Development' },
+      { label: 'Student applications & submissions', state: 'In Development' },
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
     architecture:
-      'Next.js App Router frontend styled with Tailwind CSS connected to Supabase and PostgreSQL. Role-based access control is enforced directly through database-driven roles to isolate public browsing from editorial review and student application workflows.',
-    architectureSteps: ['Public Discovery', 'Student Submissions', 'Supabase Roles', 'Admin Workflow', 'PostgreSQL'],
+      'Next.js + Tailwind frontend backed by Supabase and PostgreSQL with database-driven role policies separating browsing and review.',
+    architectureSteps: ['Public Discovery', 'Submissions', 'Supabase Roles', 'Admin Workflow', 'PostgreSQL'],
     challenges:
-      'Designing clean UX boundaries between public discovery and multi-role administration so student contributors, reviewers, and admins each see only their authorized workflows.',
+      'Separating public discovery cleanly from multi-role student, reviewer, and admin workflows.',
     tradeoffs:
-      'Adopted Supabase and database-driven role policies over a custom standalone auth server to accelerate secure administrative workflow development while keeping PostgreSQL as the single source of truth.',
+      'Used Supabase database roles over a custom auth server to keep PostgreSQL as the single source of truth.',
     repoUrl: 'https://github.com/Hay-L0',
-    verificationNote:
-      'Active development project documented directly from Umar Fadahunsi’s resume.',
+    verificationNote: 'Active build documented from Umar Fadahunsi’s resume.',
   },
   {
     id: 'hpe-rest-service',
     index: '03',
     title: 'Spring Boot Employee Management System',
-    subtitle: 'RESTful employee-record management service with structured JSON responses & data models',
-    discipline: 'Backend Systems · Java & Spring Boot',
+    subtitle: 'RESTful employee-record service with structured JSON & data models',
+    discipline: 'Backend · Java & Spring Boot',
     status: 'In Development',
     year: '2026',
     featured: false,
     image: '/src/assets/images/project_backend_systems_1797965468278.jpg',
     imageAlt:
       'Macro studio photograph of precision-milled dark charcoal aluminum fins and circuit geometry with a crimson edge light',
-    figureCaption: 'Fig. 03 — Editorial plate representing structured REST service architecture and data modeling.',
+    figureCaption: 'Fig. 03 — Structured REST service & JSON data modeling.',
     overview:
-      'Enterprise backend service work carried out as a Software Engineering Intern at Hewlett Packard Enterprise (HPE), developing a RESTful employee-record management service with Java Spring Boot.',
+      'Enterprise REST service work during my HPE Software Engineering Internship using Java and Spring Boot.',
     motivation:
-      'Reliable internal platforms rely on clear JSON contracts, well-structured data models, and repeatable client-to-service verification before shipping.',
+      'Internal platforms depend on strict JSON contracts, clear models, and repeatable API checks.',
     contribution:
-      'Backend Developer / Software Engineering Intern (Dec 2026 – Present): implementing GET and POST API flows, structured JSON endpoints and data models, and validating client-to-service request/response behaviour.',
+      'Implementing GET/POST flows, JSON endpoints, data models, and client-to-service testing (Dec 2026 – Present).',
     features: [
-      { label: 'Spring Boot REST service extensions for GET & POST flows', state: 'In Development' },
-      { label: 'JSON-based API endpoints and structured employee data models', state: 'In Development' },
-      { label: 'Client-to-service request & response behaviour testing', state: 'In Development' },
+      { label: 'Spring Boot GET & POST REST flows', state: 'In Development' },
+      { label: 'JSON endpoints & employee data models', state: 'In Development' },
+      { label: 'Client-to-service response validation', state: 'In Development' },
     ],
     stack: ['Java', 'Spring Boot', 'REST APIs', 'JSON'],
     architecture:
-      'Layered Spring Boot REST service handling typed JSON payloads across GET and POST endpoints, backed by structured employee-record models and validated through end-to-end request/response testing.',
-    architectureSteps: ['Client Request', 'GET / POST Controller', 'JSON Contract', 'Data Model', 'Response Check'],
+      'Layered Spring Boot REST API validating typed JSON payloads against employee-record data models.',
+    architectureSteps: ['Client Request', 'GET / POST', 'JSON Contract', 'Data Model', 'Validation'],
     challenges:
-      'Ensuring predictable request validation and consistent JSON payload contracts across enterprise client-to-service workflows.',
+      'Maintaining predictable validation and consistent JSON payloads across service requests.',
     tradeoffs:
-      'Prioritized strict schema adherence and transparent HTTP response semantics over unnecessary abstraction. Internal repository details remain private to HPE.',
+      'Favoured clear HTTP semantics over extra abstraction. Internal repo remains private to HPE.',
     verificationNote:
-      'Documented strictly from verified internship bullet points on Umar Fadahunsi’s resume. No proprietary internal details included.',
+      'Based strictly on verified resume items. No proprietary HPE details included.',
   },
   {
     id: 'editorial-engineering-portfolio',
     index: '04',
     title: 'Editorial Engineering Portfolio',
-    subtitle: 'Scroll-choreographed monograph, interactive skill solar system & geometric background',
-    discipline: 'Creative Frontend · Motion Architecture',
+    subtitle: 'Scroll-choreographed monograph with interactive skill solar system',
+    discipline: 'Creative Frontend · Motion',
     status: 'Completed',
     year: '2026',
     featured: false,
     image: '/src/assets/images/project_editorial_system_1797965465240.jpg',
     imageAlt:
       'Overhead architectural photograph of stacked matte charcoal plates, crimson acrylic drafting sheet, and cotton grid paper',
-    figureCaption: 'Fig. 04 — Material study: charcoal substrate, crimson registration frame, warm off-white drafting paper.',
+    figureCaption: 'Fig. 04 — Charcoal substrate, crimson frame, off-white paper.',
     overview:
-      'The live portfolio experience open in your browser. Built as one unified design language pairing Swiss editorial typography, stepped geometric distortion, Anime.js v5 scroll choreography, Iconsax icons, and an interactive orbital skill system.',
+      'This live portfolio pairing Swiss editorial typography, Anime.js v5 scroll choreography, and an interactive orbital skill explorer.',
     motivation:
-      'Rather than listing frontend skills inside static cards, the portfolio demonstrates interface architecture, compositor-safe animation, spatial interaction, and accessibility firsthand.',
+      'Demonstrates frontend architecture, motion craft, and responsiveness directly instead of static cards.',
     contribution:
-      'Designed and built end-to-end: global CSS design tokens, zero-re-render pointer distortion engine, 64px vertical navigation rail, four-phase isometric hero installation, interactive solar system skill explorer, and case study reader.',
+      'Designed and built end-to-end: design tokens, pointer glitch field, scroll timelines, solar system, and case-study reader.',
     features: [
-      { label: 'Site-wide geometric glitch field with distance-attenuated pointer & touch physics', state: 'Completed' },
-      { label: 'Anime.js v5 onScroll() four-phase layered 3D hero separation', state: 'Completed' },
-      { label: 'Interactive Orbital Solar System with drag-spin, tilt, zoom & skill inspection', state: 'Completed' },
-      { label: 'Verified resume integration, PDF download & responsive case study reader', state: 'Completed' },
+      { label: 'Interactive pointer/touch geometric background', state: 'Completed' },
+      { label: 'Anime.js v5 scroll-linked hero & section choreography', state: 'Completed' },
+      { label: 'Draggable, zoomable orbital skill solar system', state: 'Completed' },
+      { label: 'Verified resume PDF & case-study modal', state: 'Completed' },
     ],
     stack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Anime.js v5', 'Iconsax', 'Vite'],
     architecture:
-      'Decoupled motion and layout architecture. The GlobalGeometricField mutates compositor transforms via requestAnimationFrame with Anime.js recovery—avoiding React re-renders during pointer movement. The hero runs a sticky stage driven by Anime.js createTimeline({ autoplay: onScroll() }).',
-    architectureSteps: ['Design Tokens', 'Geometric Field', 'Scroll Timeline', 'Orbital Physics', 'Modal Reader'],
+      'Compositor-safe motion via requestAnimationFrame and Anime.js timelines without React re-renders during scroll or pointer input.',
+    architectureSteps: ['Design Tokens', 'Motion Field', 'Scroll Timelines', 'Orbital Physics', 'Case Modal'],
     challenges:
-      'Combining interactive zoom/drag orbital exploration and scroll-linked 3D separation without interfering with normal browser scrolling or readability on mobile devices.',
+      'Keeping 3D zoom/drag physics and scroll animations smooth without clipping on mobile.',
     tradeoffs:
-      'Used layered HTML, CSS 3D transforms, and crisp inline vector graphics rather than WebGL/Three.js to keep bundle size small, typography razor sharp at all DPIs, and reduced-motion fallbacks seamless.',
+      'Used CSS 3D transforms and inline SVG instead of WebGL for crisp DPI text and fast loads.',
     liveUrl: 'https://my-portfolio-wine-delta-10.vercel.app',
     repoUrl: 'https://github.com/Hay-L0',
-    verificationNote: 'Completed and live in this application.',
+    verificationNote: 'Completed and live.',
   },
 ];
 
@@ -320,29 +318,29 @@ export const PRACTICE_PILLARS: PracticePillar[] = [
     index: '01',
     title: 'Frontend Architecture',
     summary:
-      'Structuring responsive, component-based interfaces in React, Next.js, TypeScript, and Tailwind CSS so products remain consistent across mobile and desktop.',
-    focusAreas: ['Component-based UI', 'Responsive design', 'TypeScript safety', 'Accessibility'],
+      'Responsive component systems in React, Next.js, TypeScript, and Tailwind CSS.',
+    focusAreas: ['Component UI', 'Responsive', 'TypeScript', 'Accessibility'],
   },
   {
     index: '02',
     title: 'Backend & REST APIs',
     summary:
-      'Developing and extending structured RESTful services using Python FastAPI, Node.js/Express, and Java Spring Boot with clean JSON contracts and data models.',
-    focusAreas: ['Spring Boot REST', 'FastAPI services', 'Node.js / Express', 'Request testing'],
+      'Structured REST services in FastAPI, Node.js/Express, and Spring Boot.',
+    focusAreas: ['Spring Boot', 'FastAPI', 'Node / Express', 'API Testing'],
   },
   {
     index: '03',
-    title: 'AI Applications & Fallbacks',
+    title: 'AI Apps & Fallbacks',
     summary:
-      'Integrating LLMs, Gemini API, and retrieval-augmented generation (RAG) into practical product workflows guarded by deterministic fallback strategies.',
-    focusAreas: ['RAG context pipelines', 'Gemini API', 'Provider fallback', 'Agent tooling'],
+      'RAG pipelines and Gemini integrations backed by reliable fallback flows.',
+    focusAreas: ['RAG', 'Gemini API', 'Fallbacks', 'Agents'],
   },
   {
     index: '04',
     title: 'Data & Role Security',
     summary:
-      'Designing database-backed applications using PostgreSQL, Supabase, Prisma, and Clerk with role-based access control and protected administrative flows.',
-    focusAreas: ['PostgreSQL & Prisma', 'Supabase RLS', 'Clerk Auth', 'RBAC workflows'],
+      'PostgreSQL, Supabase, Prisma, and Clerk with role-based access control.',
+    focusAreas: ['PostgreSQL', 'Supabase', 'Clerk Auth', 'RBAC'],
   },
 ];
 
@@ -353,10 +351,10 @@ export const EXPERIENCE_LEDGER: ExperienceItem[] = [
     organisation: 'Hewlett Packard Enterprise (HPE)',
     period: 'Dec 2026 – Present',
     summary:
-      'Contributing to enterprise backend service development for employee-record management using Java and Spring Boot.',
+      'Building enterprise employee-record REST services with Java and Spring Boot.',
     responsibilities: [
-      'Developing and extending a Spring Boot REST service for employee-record management, including GET and POST request flows.',
-      'Implementing JSON-based API endpoints and data models, and testing client-to-service request and response behaviour.',
+      'Extending Spring Boot REST GET and POST flows for employee records.',
+      'Implementing JSON endpoints, data models, and request/response tests.',
     ],
   },
   {
@@ -365,10 +363,10 @@ export const EXPERIENCE_LEDGER: ExperienceItem[] = [
     organisation: 'KRAVE',
     period: 'Sep 2026 – Nov 2026',
     summary:
-      'Built responsive web product interfaces focused on clarity and cross-device consistency for students and business owners.',
+      'Delivered responsive Next.js interfaces for students and business owners.',
     responsibilities: [
-      'Built responsive website interfaces in Next.js for students and business owners, supporting consistent experiences across mobile and desktop.',
-      'Worked with the lead developer to deliver maintainable frontend components and UI features for a product environment.',
+      'Built consistent mobile and desktop UI experiences in Next.js.',
+      'Partnered with the lead developer on reusable components and features.',
     ],
   },
 ];
@@ -387,7 +385,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 15,
     size: 56,
     accent: '#FFFFFF',
-    summary: 'Primary library for building maintainable component-based user interfaces across web products.',
+    summary: 'Component-based UI across production web apps.',
     usedIn: ['Coachify', 'The 5th Avenue', 'Editorial Portfolio'],
     relatedProjectId: 'editorial-engineering-portfolio',
   },
@@ -399,7 +397,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 105,
     size: 54,
     accent: '#F4F1EA',
-    summary: 'Full-stack React framework used for responsive product interfaces, routing, and administrative dashboards.',
+    summary: 'App routing, responsive interfaces, and admin dashboards.',
     usedIn: ['KRAVE', 'Coachify', 'The 5th Avenue'],
     relatedProjectId: 'the-5th-avenue',
   },
@@ -411,7 +409,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 195,
     size: 52,
     accent: '#D91E18',
-    summary: 'Typed foundation ensuring predictable API contracts, safer component refactoring, and reliable state flows.',
+    summary: 'Strict types for safer components and API contracts.',
     usedIn: ['Coachify', 'The 5th Avenue', 'Editorial Portfolio'],
     relatedProjectId: 'the-5th-avenue',
   },
@@ -423,7 +421,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 285,
     size: 50,
     accent: '#F4F1EA',
-    summary: 'Utility-first styling architecture pairing design tokens with consistent responsive layout geometry.',
+    summary: 'Token-driven styling and responsive layouts.',
     usedIn: ['The 5th Avenue', 'Editorial Portfolio'],
     relatedProjectId: 'the-5th-avenue',
   },
@@ -437,7 +435,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 48,
     size: 54,
     accent: '#F4F1EA',
-    summary: 'Core language for AI backend orchestration, retrieval pipelines, and structured API services.',
+    summary: 'AI orchestration, retrieval pipelines, and APIs.',
     usedIn: ['Coachify (Jabari AI)'],
     relatedProjectId: 'coachify',
   },
@@ -449,7 +447,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 138,
     size: 52,
     accent: '#D91E18',
-    summary: 'High-speed Python framework powering REST APIs, RAG session context, and interview fallback flows.',
+    summary: 'Fast REST services powering RAG context and fallbacks.',
     usedIn: ['Coachify (Jabari AI)'],
     relatedProjectId: 'coachify',
   },
@@ -461,7 +459,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 228,
     size: 54,
     accent: '#FFFFFF',
-    summary: 'Java backend framework used to develop and extend JSON-based REST services for employee records.',
+    summary: 'Java REST APIs for enterprise employee records.',
     usedIn: ['Hewlett Packard Enterprise'],
   },
   {
@@ -472,7 +470,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 318,
     size: 48,
     accent: '#B8B4AC',
-    summary: 'JavaScript runtime supporting full-stack Express services, tooling, and API integration workflows.',
+    summary: 'Express services, tooling, and API integration.',
     usedIn: ['Full-Stack Web Services'],
   },
 
@@ -485,7 +483,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 25,
     size: 54,
     accent: '#D91E18',
-    summary: 'Retrieval-augmented generation pipelines grounding LLM responses inside session context and fallback guards.',
+    summary: 'Session-aware retrieval pipelines with fallback guards.',
     usedIn: ['Coachify (Jabari AI)', 'Microsoft Learn AI'],
     relatedProjectId: 'coachify',
   },
@@ -497,7 +495,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 115,
     size: 52,
     accent: '#FFFFFF',
-    summary: 'Model integration powering interview prompt generation, follow-ups, and resilient provider fallbacks.',
+    summary: 'Interview prompt generation and follow-up flows.',
     usedIn: ['Coachify'],
     relatedProjectId: 'coachify',
   },
@@ -509,7 +507,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 205,
     size: 54,
     accent: '#F4F1EA',
-    summary: 'Primary relational database anchoring structured records, editorial content, and role-governed data.',
+    summary: 'Relational storage for content and role-based data.',
     usedIn: ['Coachify', 'The 5th Avenue'],
     relatedProjectId: 'the-5th-avenue',
   },
@@ -521,7 +519,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     angleOffset: 295,
     size: 50,
     accent: '#D91E18',
-    summary: 'Backend-as-a-service powering database-driven roles, protected admin workflows, and submissions.',
+    summary: 'Database-driven roles and protected admin workflows.',
     usedIn: ['The 5th Avenue'],
     relatedProjectId: 'the-5th-avenue',
   },
@@ -530,7 +528,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
 export const TOOLBOX_GROUPS: ToolboxGroup[] = [
   {
     category: 'Frontend',
-    description: 'Interface architecture, styling systems, and responsive execution.',
+    description: 'Interfaces & styling systems.',
     items: [
       'React.js',
       'Next.js',
@@ -545,17 +543,17 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
   },
   {
     category: 'Backend & APIs',
-    description: 'RESTful service design, typed data models, and testing.',
+    description: 'REST services & data models.',
     items: ['Python', 'FastAPI', 'Node.js', 'Express.js', 'Java', 'Spring Boot', 'REST APIs'],
   },
   {
     category: 'AI Application Development',
-    description: 'Context-grounded LLM products and resilient fallback flows.',
+    description: 'RAG & resilient LLM flows.',
     items: ['Retrieval-Augmented Generation (RAG)', 'LLM Integration', 'Gemini API'],
   },
   {
     category: 'Databases & Authentication',
-    description: 'Relational persistence, auth flows, and role-based access.',
+    description: 'Persistence & role security.',
     items: [
       'PostgreSQL',
       'Supabase',
@@ -567,7 +565,7 @@ export const TOOLBOX_GROUPS: ToolboxGroup[] = [
   },
   {
     category: 'Tools & Workflow',
-    description: 'Version control, UI collaboration, builds, and deployment.',
+    description: 'Shipping, builds & design.',
     items: ['Git', 'GitHub', 'Vite', 'Figma', 'Vercel', 'Docker'],
   },
 ];

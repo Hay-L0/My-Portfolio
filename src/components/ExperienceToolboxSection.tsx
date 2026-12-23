@@ -8,6 +8,7 @@ import {
   TOOLBOX_GROUPS,
 } from '../data/portfolio';
 import { attachScrollScrub, prefersReducedMotion, registerSectionReveals } from '../utils/motion';
+import { ChapterPortal } from './ChapterPortal';
 import { SkillSolarSystem } from './SkillSolarSystem';
 
 interface ExperienceToolboxSectionProps {
@@ -20,6 +21,10 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
   const spineFillRef = useRef<HTMLDivElement | null>(null);
   const spineNodesRef = useRef<HTMLDivElement | null>(null);
   const certsListRef = useRef<HTMLUListElement | null>(null);
+  const solarStageRef = useRef<HTMLDivElement | null>(null);
+  const solarTiltRef = useRef<HTMLDivElement | null>(null);
+  const solarRailTopRef = useRef<HTMLDivElement | null>(null);
+  const solarRailBottomRef = useRef<HTMLDivElement | null>(null);
   const matrixGridRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -142,13 +147,50 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
     });
   }, []);
 
+  // Scroll-scrubbed 3D Orbital Observatory Launch around the Skill Solar System
+  useEffect(() => {
+    if (prefersReducedMotion() || !solarStageRef.current) return;
+
+    const tl = createTimeline({
+      autoplay: false,
+      defaults: { ease: 'linear' },
+    });
+
+    if (solarTiltRef.current) {
+      tl.add(
+        solarTiltRef.current,
+        {
+          rotateX: [30, 0],
+          scale: [0.8, 1],
+          translateY: [48, 0],
+          opacity: [0.35, 1],
+          duration: 860,
+        },
+        0
+      );
+    }
+
+    if (solarRailTopRef.current) {
+      tl.add(solarRailTopRef.current, { scaleX: [0.04, 1], duration: 760 }, 40);
+    }
+    if (solarRailBottomRef.current) {
+      tl.add(solarRailBottomRef.current, { scaleX: [0.04, 1], duration: 760 }, 40);
+    }
+
+    return attachScrollScrub(solarStageRef.current, tl, {
+      startViewportRatio: 0.96,
+      endViewportRatio: 0.3,
+      damping: 0.15,
+    });
+  }, []);
+
   return (
-    <div ref={sectionRef} className="relative z-10 lg:pr-16">
+    <div ref={sectionRef} className="relative z-10">
       {/* EXPERIENCE & CREDENTIALS */}
       <section
         id="experience"
         aria-labelledby="experience-heading"
-        className="border-b border-white/12 bg-[#111111]/76 py-16 sm:py-20"
+        className="border-b border-white/12 bg-[#111111]/76 py-16 sm:py-20 lg:pr-16"
       >
         <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
           <div
@@ -167,8 +209,8 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
               </h2>
             </div>
 
-            <p className="max-w-[46ch] text-sm leading-relaxed text-[#C8C4BC] lg:col-span-5">
-              Hands-on software and frontend engineering experience across enterprise REST services and responsive product interfaces.
+            <p className="max-w-[40ch] text-sm leading-relaxed text-[#C8C4BC] lg:col-span-5">
+              Enterprise backend services and responsive product interfaces.
             </p>
           </div>
 
@@ -254,9 +296,6 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
                   {EDUCATION.degree}
                 </h3>
                 <p className="mt-1 text-sm text-[#D8D4CC]">{EDUCATION.institution}</p>
-                <p className="mt-2 font-mono text-xs text-[#B8B4AC]">
-                  Status: {EDUCATION.status}
-                </p>
               </div>
 
               <div className="flex-1 overflow-x-clip border border-white/12 bg-[#141413]/85 p-6">
@@ -295,11 +334,21 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
         </div>
       </section>
 
+      <ChapterPortal
+        variant="aperture"
+        chapterNumber="05"
+        label="Toolbox"
+        fromLabel="Experience"
+        coverWord={['ST', 'ACK.']}
+        tagline="Twelve tools. One verified stack."
+        meta="Drag · Zoom · Inspect · 28 Verified Skills"
+      />
+
       {/* TECHNICAL TOOLBOX — INTERACTIVE SOLAR SYSTEM + OPEN COMPLETE MATRIX */}
       <section
         id="toolbox"
         aria-labelledby="toolbox-heading"
-        className="border-b border-white/12 bg-[#141413]/78 py-16 sm:py-20"
+        className="border-b border-white/12 bg-[#141413]/78 py-16 sm:py-20 lg:pr-16"
       >
         <div className="mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
           <div
@@ -316,18 +365,40 @@ export function ExperienceToolboxSection({ onOpenProject }: ExperienceToolboxSec
               >
                 Orbital skill system &amp; full verified stack
               </h2>
-              <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.6] text-[#C8C4BC]">
-                Drag to spin and tilt the orbital plane, zoom in to inspect, or click any planet to jump straight into the project where it is applied.
+              <p className="mt-3 max-w-[48ch] text-[15px] leading-[1.6] text-[#C8C4BC]">
+                Drag to spin, zoom to inspect, or click any planet to jump to its project.
               </p>
             </div>
             <span className="font-mono text-xs tabular-nums text-[#B8B4AC]">
-              12 core orbiting · 28 verified skills listed below
+              12 orbiting · 28 verified skills
             </span>
           </div>
 
-          {/* Interactive Solar System Component */}
-          <div data-reveal="push">
-            <SkillSolarSystem onSelectProject={onOpenProject} />
+          {/* 3D Scroll-Launched Orbital Solar System Stage */}
+          <div
+            ref={solarStageRef}
+            style={{ perspective: '1400px' }}
+            className="relative"
+          >
+            <div
+              ref={solarRailTopRef}
+              aria-hidden="true"
+              className="mb-2 h-[2px] w-full origin-left bg-[#D91E18] will-change-transform"
+              style={{ transform: 'scaleX(0.04)' }}
+            />
+            <div
+              ref={solarTiltRef}
+              style={{ transformOrigin: 'center bottom' }}
+              className="will-change-transform"
+            >
+              <SkillSolarSystem onSelectProject={onOpenProject} />
+            </div>
+            <div
+              ref={solarRailBottomRef}
+              aria-hidden="true"
+              className="mt-2 h-[2px] w-full origin-right bg-[#D91E18] will-change-transform"
+              style={{ transform: 'scaleX(0.04)' }}
+            />
           </div>
 
           {/* Complete Verified Skills Matrix — 3D Fold-Out Brochure Unfold */}
