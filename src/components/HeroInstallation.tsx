@@ -7,8 +7,15 @@ import { MonogramUF } from './MonogramUF';
 
 /**
  * HeroInstallation — "The Layered Architectural Datum"
- * Scroll-driven four-phase isometric transformation powered directly by Anime.js v4
- * createTimeline() + onScroll({ sync: 0.45 }). Normal browser scrolling is never hijacked.
+ *
+ * Responsive architecture:
+ * - Desktop / Laptop ("systems", >= 1024px): Sticky full-viewport stage (never
+ *   clipping top content even on shorter 720px laptops) driving a four-phase
+ *   scroll-linked 3D separation via Anime.js createTimeline() + onScroll().
+ * - Mobile & Tablet (< 1024px): Natural unclipped document flow with generous
+ *   top clearance so the opening identity, headline, and CTAs are ALWAYS
+ *   immediately visible from y = 0, paired with a lighter scroll-linked
+ *   separation on the 3D datum below.
  */
 export function HeroInstallation() {
   const trackRef = useRef<HTMLElement | null>(null);
@@ -26,11 +33,34 @@ export function HeroInstallation() {
 
   const [activePhase, setActivePhase] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.innerWidth >= 1024 && window.innerHeight >= 700
+      : true
+  );
 
+  // Listen to desktop breakpoint, viewport height & reduced-motion preference cleanly
   useEffect(() => {
-    const isReduced = prefersReducedMotion();
-    setReduced(isReduced);
-    if (isReduced) return;
+    const mqDesktop = window.matchMedia('(min-width: 1024px) and (min-height: 700px)');
+    const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const sync = () => {
+      setIsDesktop(mqDesktop.matches);
+      setReduced(mqMotion.matches);
+    };
+    sync();
+
+    mqDesktop.addEventListener('change', sync);
+    mqMotion.addEventListener('change', sync);
+    return () => {
+      mqDesktop.removeEventListener('change', sync);
+      mqMotion.removeEventListener('change', sync);
+    };
+  }, []);
+
+  // Scroll-linked Anime.js timeline
+  useEffect(() => {
+    if (reduced || prefersReducedMotion()) return;
 
     const trackEl = trackRef.current;
     const assemblyEl = assemblyRef.current;
@@ -46,20 +76,15 @@ export function HeroInstallation() {
 
     if (!trackEl || !assemblyEl || !paperEl || !redEl || !logicEl || !baseEl) return;
 
-    const isMobile = window.innerWidth < 768;
-    const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
-    const zScale = isMobile ? 0.56 : isTablet ? 0.78 : 1;
-    const xScale = isMobile ? 0.35 : isTablet ? 0.65 : 1;
+    const zScale = isDesktop ? 1 : 0.62;
+    const xScale = isDesktop ? 1 : 0.35;
 
-    // Master scroll-linked timeline spanning 0..1000 normalized units
     const tl = createTimeline({
-      defaults: {
-        ease: 'linear',
-      },
+      defaults: { ease: 'linear' },
       autoplay: onScroll({
         target: trackEl,
-        enter: 'top top',
-        leave: 'bottom bottom',
+        enter: isDesktop ? 'top top' : 'top top',
+        leave: isDesktop ? 'bottom bottom' : 'bottom center',
         sync: 0.42,
       }),
       onUpdate: (self) => {
@@ -72,123 +97,116 @@ export function HeroInstallation() {
       },
     });
 
-    // Subtle scroll cue fades away once user commits to scrolling
-    if (hintEl) {
+    if (hintEl && isDesktop) {
       tl.add(
         hintEl,
         {
           opacity: [1, 0],
-          translateY: [0, 14],
-          duration: 130,
+          translateY: [0, 12],
+          duration: 140,
         },
         0
       );
     }
 
-    // Phase 1 -> 2: Assembly tilts smoothly into a deeper drafting angle while separating
     tl.add(
       assemblyEl,
       {
-        rotateX: [54, 48, 32, 16],
+        rotateX: [54, 48, 32, 18],
         rotateZ: [-34, -26, -14, -4],
-        scale: [1, 0.96, 0.92, 0.86],
-        translateY: [0, 10 * zScale, -8 * zScale, -28 * zScale],
+        scale: isDesktop ? [1, 0.96, 0.91, 0.86] : [0.96, 0.96, 0.92, 0.9],
+        translateY: isDesktop ? [0, 8, -6, -20] : [0, 0, -4, -8],
         duration: 1000,
       },
       0
     );
 
-    // Layer 01 — Warm Off-White Editorial Surface (lifts highest)
     tl.add(
       paperEl,
       {
-        translateZ: [42 * zScale, 128 * zScale, 200 * zScale, 150 * zScale],
-        translateX: [0, -18 * xScale, -68 * xScale, -110 * xScale],
-        translateY: [0, -28 * zScale, -64 * zScale, -92 * zScale],
+        translateZ: [40 * zScale, 118 * zScale, 182 * zScale, 140 * zScale],
+        translateX: [0, -16 * xScale, -58 * xScale, -92 * xScale],
+        translateY: [0, -24 * zScale, -54 * zScale, -76 * zScale],
         rotateZ: [0, 4, 8, 2],
-        opacity: [1, 1, 0.98, 0.6],
+        opacity: isDesktop ? [1, 1, 0.98, 0.65] : [1, 1, 1, 0.92],
         duration: 1000,
       },
       0
     );
 
-    // Layer 02 — Saturated Red Interaction Aperture Frame
     tl.add(
       redEl,
       {
-        translateZ: [24 * zScale, 66 * zScale, 98 * zScale, 58 * zScale],
-        translateX: [0, 16 * xScale, 58 * xScale, 96 * xScale],
-        translateY: [0, -4 * zScale, -18 * zScale, -32 * zScale],
+        translateZ: [22 * zScale, 60 * zScale, 90 * zScale, 54 * zScale],
+        translateX: [0, 14 * xScale, 52 * xScale, 82 * xScale],
+        translateY: [0, -4 * zScale, -16 * zScale, -28 * zScale],
         rotateZ: [0, -3, -6, 0],
-        opacity: [1, 1, 0.96, 0.72],
+        opacity: [1, 1, 0.96, 0.78],
         duration: 1000,
       },
       0
     );
 
-    // Layer 03 — Deep Charcoal System Logic & Bus Traces
     tl.add(
       logicEl,
       {
-        translateZ: [8 * zScale, -4 * zScale, -16 * zScale, -24 * zScale],
-        translateX: [0, -12 * xScale, -42 * xScale, -64 * xScale],
-        translateY: [0, 22 * zScale, 42 * zScale, 36 * zScale],
+        translateZ: [8 * zScale, -4 * zScale, -16 * zScale, -22 * zScale],
+        translateX: [0, -10 * xScale, -36 * xScale, -54 * xScale],
+        translateY: [0, 18 * zScale, 36 * zScale, 32 * zScale],
         rotateZ: [0, 2, 4, 0],
-        opacity: [1, 1, 0.95, 0.55],
+        opacity: [1, 1, 0.95, 0.65],
         duration: 1000,
       },
       0
     );
 
-    // Layer 04 — Infrastructure Plinth Base
     tl.add(
       baseEl,
       {
-        translateZ: [-14 * zScale, -72 * zScale, -126 * zScale, -110 * zScale],
-        translateX: [0, 14 * xScale, 42 * xScale, 76 * xScale],
-        translateY: [0, 48 * zScale, 94 * zScale, 96 * zScale],
-        opacity: [1, 0.96, 0.88, 0.36],
+        translateZ: [-14 * zScale, -66 * zScale, -112 * zScale, -98 * zScale],
+        translateX: [0, 12 * xScale, 36 * xScale, 64 * xScale],
+        translateY: [0, 42 * zScale, 82 * zScale, 84 * zScale],
+        opacity: [1, 0.96, 0.88, 0.45],
         duration: 1000,
       },
       0
     );
 
-    // Vertical datum alignment guides emerge during separation
     if (axisEl) {
       tl.add(
         axisEl,
         {
-          opacity: [0, 0.85, 0.95, 0.18],
-          scaleY: [0.3, 0.9, 1.15, 0.75],
+          opacity: [0, 0.85, 0.95, 0.22],
+          scaleY: [0.35, 0.92, 1.12, 0.78],
           duration: 1000,
         },
         60
       );
     }
 
-    // Editorial Headline choreography: smoothly yields focus completely to revealed statement
-    if (headlineEl) {
+    // Only crossfade headline <-> revealed statement on desktop sticky stage;
+    // on mobile/tablet keep the headline 100% readable at all times!
+    if (isDesktop && headlineEl) {
       tl.add(
         headlineEl,
         {
-          translateY: [0, -24, -46],
+          translateY: [0, -20, -40],
           opacity: [1, 1, 0],
           duration: 500,
         },
-        200
+        220
       );
     }
 
-    // Phase 3 -> 4 revealed engineering statement emerging through the separated composition
-    if (revealEl) {
+    if (isDesktop && revealEl) {
       tl.add(
         revealEl,
         {
           opacity: [0, 0.96, 1, 0.98],
-          translateY: [42, 0, -4, -14],
+          translateY: [38, 0, -4, -12],
           duration: 560,
         },
-        420
+        440
       );
     }
 
@@ -196,10 +214,10 @@ export function HeroInstallation() {
       try {
         tl.revert();
       } catch {
-        // Safe cleanup on unmount
+        // Safe cleanup on unmount or resize
       }
     };
-  }, []);
+  }, [isDesktop, reduced]);
 
   const currentPhase = HERO_METAPHOR.phases[activePhase] ?? HERO_METAPHOR.phases[0];
 
@@ -208,33 +226,36 @@ export function HeroInstallation() {
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
   };
 
+  const useStickyDesktop = isDesktop && !reduced;
+
   return (
     <section
       id="hero"
       ref={trackRef}
       aria-label="Hero installation — Umar Fadahunsi"
       className={
-        reduced
-          ? 'relative z-10 min-h-screen w-full px-6 py-16 sm:px-10 lg:pl-16 lg:pr-32'
-          : 'relative z-10 h-[185vh] w-full md:h-[205vh] lg:h-[225vh]'
+        useStickyDesktop
+          ? 'relative z-10 h-[205vh] w-full'
+          : 'relative z-10 w-full'
       }
     >
-      {/* Sticky Visual Stage (never hijacks scrolling) */}
+      {/* Hero Stage: Sticky viewport on desktop, natural unclipped flow on mobile/tablet */}
       <div
         ref={stageRef}
         className={
-          reduced
-            ? 'mx-auto flex max-w-[1320px] flex-col gap-12 lg:grid lg:min-h-[82vh] lg:grid-cols-12 lg:items-center'
-            : 'sticky top-0 flex h-screen w-full flex-col justify-center overflow-hidden px-6 pb-16 sm:px-10 lg:pl-16 lg:pr-32'
+          useStickyDesktop
+            ? 'sticky top-0 flex h-[100dvh] w-full flex-col justify-between overflow-x-clip px-6 pb-6 pt-8 sm:px-10 lg:pl-14 lg:pr-28 xl:pl-16 xl:pr-32'
+            : 'relative flex w-full flex-col gap-10 px-5 pb-12 pt-20 sm:px-10 sm:pt-24 lg:min-h-[100dvh] lg:justify-center lg:pl-16 lg:pr-32 lg:pt-12'
         }
       >
-        <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* LEFT: Choreographed Identity & Headline */}
+        {/* Main Two-Column Hero Composition */}
+        <div className="mx-auto my-auto grid w-full max-w-[1320px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* LEFT: Identity, Headline & CTAs */}
           <div className="relative z-20 lg:col-span-6">
             {/* Persistent Brand Line */}
-            <div className="mb-5 flex items-center gap-3">
-              <MonogramUF size={26} animateOnMount={false} className="text-white lg:hidden" />
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#B8B4AC]">
+            <div className="mb-4 flex items-center gap-3 sm:mb-5">
+              <MonogramUF size={26} animateOnMount={false} className="shrink-0 text-white lg:hidden" />
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#C8C4BC]">
                 <span className="font-medium text-white">{IDENTITY.name}</span>
                 <span aria-hidden="true" className="text-[#D91E18]">/</span>
                 <span>{IDENTITY.role}</span>
@@ -245,19 +266,19 @@ export function HeroInstallation() {
 
             {/* Phase 1 Dominant Headline */}
             <div ref={headlineBlockRef} className="will-change-transform">
-              <h1 className="heading-balance font-display text-[clamp(2.25rem,4.7vw,4.45rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white">
+              <h1 className="heading-balance font-display text-[clamp(2rem,4.1vw,3.95rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white">
                 {IDENTITY.headline}
               </h1>
 
-              <p className="mt-5 max-w-[54ch] text-[15px] leading-[1.65] text-[#D8D4CC] sm:text-base">
+              <p className="mt-4 max-w-[54ch] text-[15px] leading-[1.65] text-[#D8D4CC] sm:mt-5 sm:text-base">
                 {IDENTITY.description}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
                 <button
                   type="button"
                   onClick={handleJumpProjects}
-                  className="inline-flex cursor-pointer items-center gap-2.5 bg-[#D91E18] px-6 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#B81611]"
+                  className="inline-flex cursor-pointer items-center gap-2.5 bg-[#D91E18] px-5 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#B81611] sm:px-6"
                 >
                   <span>Explore Selected Work</span>
                   <ArrowDown size={16} color="currentColor" variant="Linear" />
@@ -273,17 +294,17 @@ export function HeroInstallation() {
               </div>
             </div>
 
-            {/* Phase 3–4 Revealed Statement woven into the sequence */}
-            {!reduced && (
+            {/* Desktop Phase 3–4 Revealed Statement woven into the sequence */}
+            {useStickyDesktop && (
               <div
                 ref={revealStatementRef}
                 aria-live="polite"
-                className="pointer-events-none absolute inset-x-0 top-10 opacity-0 will-change-transform sm:top-12"
+                className="pointer-events-none absolute inset-x-0 top-9 opacity-0 will-change-transform"
               >
-                <p className="mb-3 font-mono text-xs tabular-nums text-[#D91E18]">
+                <p className="mb-2.5 font-mono text-xs tabular-nums text-[#D91E18]">
                   {HERO_METAPHOR.title}
                 </p>
-                <h2 className="heading-balance font-serif text-[clamp(1.85rem,3.6vw,3.15rem)] font-normal leading-[1.12] tracking-[-0.02em] text-white">
+                <h2 className="heading-balance font-serif text-[clamp(1.75rem,3.2vw,2.9rem)] font-normal leading-[1.12] tracking-[-0.02em] text-white">
                   Structure becomes experience when every layer is built with intent.
                 </h2>
                 <p className="mt-4 max-w-[50ch] text-sm leading-relaxed text-[#D8D4CC] sm:text-[15px]">
@@ -294,7 +315,7 @@ export function HeroInstallation() {
           </div>
 
           {/* RIGHT: Signature 3D Isometric Layered Architectural Datum */}
-          <div className="hero-perspective relative z-10 flex h-[300px] items-center justify-center sm:h-[400px] lg:col-span-6 lg:h-[520px]">
+          <div className="hero-perspective relative z-10 flex h-[280px] items-center justify-center sm:h-[360px] lg:col-span-6 lg:h-[400px] xl:h-[460px]">
             {/* Vertical Dashed Alignment Axis Guides */}
             <div
               ref={axisLineRef}
@@ -305,7 +326,7 @@ export function HeroInstallation() {
             >
               <svg
                 viewBox="0 0 360 440"
-                className="h-[340px] w-[280px] sm:h-[420px] sm:w-[340px] lg:h-[520px] lg:w-[440px]"
+                className="h-[290px] w-[240px] sm:h-[360px] sm:w-[300px] lg:h-[400px] lg:w-[340px] xl:h-[460px] xl:w-[390px]"
               >
                 <line x1="66" y1="30" x2="66" y2="410" stroke="#F4F1EA" strokeOpacity="0.28" strokeDasharray="3 5" />
                 <line x1="294" y1="30" x2="294" y2="410" stroke="#F4F1EA" strokeOpacity="0.28" strokeDasharray="3 5" />
@@ -319,7 +340,7 @@ export function HeroInstallation() {
             <div
               ref={assemblyRef}
               aria-label="Interactive architectural layer diagram representing frontend, interaction, system logic, and infrastructure"
-              className="hero-preserve-3d relative h-[220px] w-[220px] will-change-transform sm:h-[290px] sm:w-[290px] lg:h-[360px] lg:w-[360px]"
+              className="hero-preserve-3d relative h-[196px] w-[196px] will-change-transform sm:h-[250px] sm:w-[250px] lg:h-[270px] lg:w-[270px] xl:h-[325px] xl:w-[325px]"
               style={{
                 transform: 'rotateX(54deg) rotateZ(-34deg)',
               }}
@@ -330,21 +351,19 @@ export function HeroInstallation() {
                 className="absolute inset-0 border border-white/15 bg-[#0C0C0B] shadow-[0_32px_64px_rgba(0,0,0,0.72)] will-change-transform"
                 style={{
                   transform: reduced
-                    ? 'translate3d(26px, 46px, -60px)'
+                    ? 'translate3d(20px, 36px, -48px)'
                     : 'translate3d(0, 0, -14px)',
                 }}
               >
-                {/* Structural beveled rim */}
-                <div className="absolute -bottom-3 left-0 right-0 h-3 bg-[#1A1A18] border-x border-b border-white/10" />
-                <div className="absolute -right-3 top-0 bottom-0 w-3 bg-[#141413] border-y border-r border-white/10" />
+                <div className="absolute -bottom-2.5 left-0 right-0 h-2.5 border-x border-b border-white/10 bg-[#1A1A18]" />
+                <div className="absolute -right-2.5 bottom-0 top-0 w-2.5 border-y border-r border-white/10 bg-[#141413]" />
                 <svg viewBox="0 0 300 300" className="h-full w-full p-5" aria-hidden="true">
                   <rect x="8" y="8" width="284" height="284" fill="none" stroke="#F4F1EA" strokeOpacity="0.14" strokeWidth="1" />
                   <path d="M8 70H292M8 140H292M8 210H292M70 8V292M150 8V292M230 8V292" stroke="#F4F1EA" strokeOpacity="0.06" strokeWidth="1" />
-                  {/* Stepped corner plates */}
                   <rect x="18" y="232" width="44" height="44" fill="#1C1C1A" stroke="#F4F1EA" strokeOpacity="0.2" />
                   <rect x="238" y="24" width="44" height="44" fill="#1C1C1A" stroke="#D91E18" strokeOpacity="0.6" />
                 </svg>
-                <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-wider text-[#B8B4AC]">
+                <span className="absolute bottom-2.5 left-3.5 font-mono text-[9px] tracking-wider text-[#B8B4AC] sm:text-[10px]">
                   04 · Infrastructure
                 </span>
               </div>
@@ -355,12 +374,11 @@ export function HeroInstallation() {
                 className="absolute inset-0 border border-white/20 bg-[#171716]/95 will-change-transform"
                 style={{
                   transform: reduced
-                    ? 'translate3d(-18px, 14px, -12px)'
+                    ? 'translate3d(-14px, 12px, -10px)'
                     : 'translate3d(0, 0, 8px)',
                 }}
               >
                 <svg viewBox="0 0 300 300" className="h-full w-full" aria-hidden="true">
-                  {/* Stepped architectural PCB / system bus traces */}
                   <path
                     d="M36 60H120V116H210V172H264"
                     fill="none"
@@ -382,18 +400,15 @@ export function HeroInstallation() {
                     strokeOpacity="0.26"
                     strokeWidth="1.2"
                   />
-                  {/* Logic nodes */}
                   <rect x="114" y="110" width="12" height="12" fill="#D91E18" />
                   <rect x="166" y="68" width="12" height="12" fill="#F4F1EA" />
                   <rect x="204" y="166" width="12" height="12" fill="#111111" stroke="#F4F1EA" strokeWidth="1.5" />
-                  {/* Four-point registration marks */}
                   <path d="M52 24C52.3 27 54.5 29.2 57.5 29.5C54.5 29.8 52.3 32 52 35C51.7 32 49.5 29.8 46.5 29.5C49.5 29.2 51.7 27 52 24Z" fill="#F4F1EA" fillOpacity="0.55" />
                   <path d="M248 232C248.3 235 250.5 237.2 253.5 237.5C250.5 237.8 248.3 240 248 243C247.7 240 245.5 237.8 242.5 237.5C245.5 237.2 247.7 235 248 232Z" fill="#D91E18" fillOpacity="0.9" />
-                  {/* Stepped corner cutout outline */}
                   <rect x="200" y="212" width="64" height="52" fill="#111111" stroke="#F4F1EA" strokeOpacity="0.2" strokeWidth="1" />
                 </svg>
-                <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-wider text-[#F4F1EA]/85">
-                  03 · Systems & Logic
+                <span className="absolute bottom-2.5 left-3.5 font-mono text-[9px] tracking-wider text-[#F4F1EA]/85 sm:text-[10px]">
+                  03 · Systems &amp; Logic
                 </span>
               </div>
 
@@ -403,12 +418,11 @@ export function HeroInstallation() {
                 className="absolute inset-0 will-change-transform"
                 style={{
                   transform: reduced
-                    ? 'translate3d(24px, -16px, 42px)'
-                    : 'translate3d(0, 0, 24px)',
+                    ? 'translate3d(18px, -12px, 34px)'
+                    : 'translate3d(0, 0, 22px)',
                 }}
               >
                 <svg viewBox="0 0 300 300" className="h-full w-full drop-shadow-[0_18px_36px_rgba(217,30,24,0.28)]" aria-hidden="true">
-                  {/* Stepped crimson frame with architectural negative aperture cutout */}
                   <path
                     fillRule="evenodd"
                     clipRule="evenodd"
@@ -416,7 +430,6 @@ export function HeroInstallation() {
                     fill="#D91E18"
                     fillOpacity="0.92"
                   />
-                  {/* Hairline registration frame */}
                   <path
                     d="M12 12H230V56H288V244H244V288H12V12Z"
                     fill="none"
@@ -424,14 +437,12 @@ export function HeroInstallation() {
                     strokeOpacity="0.38"
                     strokeWidth="1"
                   />
-                  {/* Corner registration crosshairs */}
                   <path d="M24 30H40M32 22V38" stroke="#FFFFFF" strokeWidth="1.2" />
                   <path d="M258 258H274M266 250V266" stroke="#FFFFFF" strokeWidth="1.2" />
-                  {/* Pixel step accents */}
                   <rect x="242" y="0" width="24" height="24" fill="#FFFFFF" fillOpacity="0.9" />
                   <rect x="266" y="20" width="16" height="16" fill="#111111" />
                 </svg>
-                <span className="absolute bottom-3 left-4 font-mono text-[10px] font-medium tracking-wider text-white">
+                <span className="absolute bottom-2.5 left-3.5 font-mono text-[9px] font-medium tracking-wider text-white sm:text-[10px]">
                   02 · Interaction Frame
                 </span>
               </div>
@@ -442,38 +453,35 @@ export function HeroInstallation() {
                 className="absolute inset-0 border border-[#141413]/20 bg-[#F4F1EA] shadow-[0_24px_48px_rgba(0,0,0,0.42)] will-change-transform"
                 style={{
                   transform: reduced
-                    ? 'translate3d(-22px, -42px, 90px)'
-                    : 'translate3d(0, 0, 42px)',
+                    ? 'translate3d(-18px, -32px, 72px)'
+                    : 'translate3d(0, 0, 40px)',
                 }}
               >
-                <div className="flex h-full flex-col justify-between p-5 text-[#141413]">
-                  {/* Top Swiss header rule inside drafting plate */}
-                  <div className="flex items-start justify-between border-b border-[#141413]/15 pb-3">
+                <div className="flex h-full flex-col justify-between p-4 text-[#141413] sm:p-5">
+                  <div className="flex items-start justify-between border-b border-[#141413]/15 pb-2.5">
                     <div>
-                      <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#57544F]">
+                      <p className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#57544F] sm:text-[9px]">
                         Monograph
                       </p>
-                      <p className="font-display text-sm font-bold tracking-tight text-[#141413]">
+                      <p className="font-display text-xs font-bold tracking-tight text-[#141413] sm:text-sm">
                         UF / 01
                       </p>
                     </div>
-                    <div className="h-5 w-5 bg-[#D91E18]" aria-hidden="true" />
+                    <div className="h-4 w-4 bg-[#D91E18] sm:h-5 sm:w-5" aria-hidden="true" />
                   </div>
 
-                  {/* Abstract Swiss grid specimen blocks */}
-                  <div className="grid flex-1 grid-cols-6 gap-2 py-4" aria-hidden="true">
+                  <div className="grid flex-1 grid-cols-6 gap-1.5 py-3 sm:gap-2 sm:py-4" aria-hidden="true">
                     <div className="col-span-4 bg-[#141413]" />
                     <div className="col-span-2 border border-[#141413]/20 bg-[#FAF8F4]" />
                     <div className="col-span-2 border border-[#141413]/15 bg-[#D91E18]" />
-                    <div className="col-span-4 flex flex-col justify-center gap-1.5 border border-[#141413]/15 bg-white px-2.5">
+                    <div className="col-span-4 flex flex-col justify-center gap-1.5 border border-[#141413]/15 bg-white px-2">
                       <span className="h-1.5 w-4/5 bg-[#141413]" />
                       <span className="h-1 w-3/5 bg-[#57544F]/50" />
                       <span className="h-1 w-2/5 bg-[#D91E18]" />
                     </div>
                   </div>
 
-                  {/* Plate footer */}
-                  <div className="flex items-center justify-between border-t border-[#141413]/15 pt-2.5 font-mono text-[9px] text-[#57544F]">
+                  <div className="flex items-center justify-between border-t border-[#141413]/15 pt-2 font-mono text-[8px] text-[#57544F] sm:text-[9px]">
                     <span>01 · Experience</span>
                     <span className="tabular-nums text-[#141413]">1:1</span>
                   </div>
@@ -483,57 +491,72 @@ export function HeroInstallation() {
           </div>
         </div>
 
-        {/* Full-Width Verified Highlights Strip (anchors the 1440px viewport cleanly) */}
-        <div className="mx-auto mt-8 hidden w-full max-w-[1320px] grid-cols-4 divide-x divide-white/12 border border-white/12 bg-[#141413]/75 backdrop-blur-sm md:grid">
-          <div className="px-5 py-3.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D91E18]">Experience</p>
-            <p className="mt-1 text-sm font-medium text-white">HPE &amp; KRAVE Internships</p>
+        {/* Bottom Dock: Verified Highlights Strip + Progress Bar (in normal flow so zero overlap!) */}
+        <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-3">
+          <div className="grid grid-cols-2 divide-x divide-y divide-white/12 border border-white/12 bg-[#141413]/80 backdrop-blur-sm md:grid-cols-4 md:divide-y-0">
+            <div className="px-4 py-3 sm:px-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D91E18]">
+                Experience
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-white sm:text-sm">
+                HPE &amp; KRAVE Internships
+              </p>
+            </div>
+            <div className="px-4 py-3 sm:px-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D91E18]">
+                Active Builds
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-white sm:text-sm">
+                Coachify &amp; The 5th Avenue
+              </p>
+            </div>
+            <div className="px-4 py-3 sm:px-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D91E18]">
+                Education
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-white sm:text-sm">
+                B.Tech. CS · Bells University
+              </p>
+            </div>
+            <div className="px-4 py-3 sm:px-5">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D91E18]">
+                Credentials
+              </p>
+              <p className="mt-0.5 text-xs font-medium text-white sm:text-sm">
+                6 Verified Certifications
+              </p>
+            </div>
           </div>
-          <div className="px-5 py-3.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D91E18]">Active Builds</p>
-            <p className="mt-1 text-sm font-medium text-white">Cochiefy &amp; The 5th Avenue</p>
-          </div>
-          <div className="px-5 py-3.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D91E18]">Education</p>
-            <p className="mt-1 text-sm font-medium text-white">B.Tech. CS · Bells University</p>
-          </div>
-          <div className="px-5 py-3.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D91E18]">Credentials</p>
-            <p className="mt-1 text-sm font-medium text-white">6 Verified Certifications</p>
-          </div>
+
+          {useStickyDesktop && (
+            <div className="pointer-events-none flex items-end justify-between gap-6 border-t border-white/12 pt-2.5">
+              <div className="flex max-w-lg flex-1 flex-col gap-1.5">
+                <div className="flex items-baseline gap-3 text-xs">
+                  <span className="font-mono font-medium tabular-nums text-[#D91E18]">
+                    Phase {currentPhase.number}
+                  </span>
+                  <span className="font-medium text-white">{currentPhase.label}</span>
+                  <span className="text-[#B8B4AC]">— {currentPhase.summary}</span>
+                </div>
+                <div className="relative h-[2px] w-full bg-white/12">
+                  <div
+                    ref={progressBarRef}
+                    className="absolute inset-0 bg-[#D91E18] will-change-transform"
+                    style={{ transformOrigin: 'left', transform: 'scaleX(0.02)' }}
+                  />
+                </div>
+              </div>
+
+              <div
+                ref={scrollHintRef}
+                className="flex items-center gap-2 font-mono text-[11px] text-[#B8B4AC]"
+              >
+                <span>Scroll to explore</span>
+                <ArrowDown size={14} color="currentColor" variant="Linear" />
+              </div>
+            </div>
+          )}
         </div>
-
-        {/* Bottom Choreography Progress Strip inside Sticky Stage */}
-        {!reduced && (
-          <div className="pointer-events-none absolute bottom-5 left-6 right-6 z-20 flex items-end justify-between gap-6 border-t border-white/12 pt-3 sm:left-10 sm:right-10 lg:left-16 lg:right-32">
-            <div className="flex flex-1 flex-col gap-2 sm:max-w-md">
-              <div className="flex items-baseline gap-3 text-xs">
-                <span className="font-mono font-medium tabular-nums text-[#D91E18]">
-                  Phase {currentPhase.number}
-                </span>
-                <span className="font-medium text-white">{currentPhase.label}</span>
-                <span className="hidden text-[#B8B4AC] sm:inline">
-                  — {currentPhase.summary}
-                </span>
-              </div>
-              <div className="relative h-[2px] w-full bg-white/12">
-                <div
-                  ref={progressBarRef}
-                  className="absolute inset-0 bg-[#D91E18] will-change-transform"
-                  style={{ transformOrigin: 'left', transform: 'scaleX(0.02)' }}
-                />
-              </div>
-            </div>
-
-            <div
-              ref={scrollHintRef}
-              className="hidden items-center gap-2 font-mono text-[11px] text-[#B8B4AC] sm:flex"
-            >
-              <span>Scroll down</span>
-              <ArrowDown size={14} color="currentColor" variant="Linear" />
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

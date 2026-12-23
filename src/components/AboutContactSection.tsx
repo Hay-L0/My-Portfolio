@@ -83,7 +83,7 @@ export function AboutContactSection() {
                 {IDENTITY.description} {IDENTITY.summaryLong}
               </p>
               <p>
-                Currently pursuing a B.Tech. in Computer Science at {EDUCATION.institution} while contributing to backend REST services as a Software Engineering Intern at Hewlett Packard Enterprise, I balance enterprise engineering fundamentals with hands-on full-stack product builds like Cochiefy and The 5th Avenue.
+                Currently pursuing a B.Tech. in Computer Science at {EDUCATION.institution} while contributing to backend REST services as a Software Engineering Intern at Hewlett Packard Enterprise, I balance enterprise engineering fundamentals with hands-on full-stack product builds like Coachify and The 5th Avenue.
               </p>
               <blockquote className="border-y border-[#141413]/15 py-5 font-serif text-xl italic leading-snug text-[#141413] sm:text-2xl">
                 “Maintainable implementation and practical user experiences belong to the same craft.”

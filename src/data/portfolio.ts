@@ -71,7 +71,7 @@ export interface ToolboxGroup {
 }
 
 export const RESUME_PDF_URL =
-  '/assets/aistudio/Umar_Fadahunsi_Resume_Final_Education_Certifications_5b7d75cb.pdf';
+  '/assets/aistudio/Umar_Fadahunsi_Resume-2_b617f6b4.pdf';
 
 export const IDENTITY = {
   name: 'Umar Fadahunsi',
@@ -87,9 +87,10 @@ export const IDENTITY = {
   phone: '+234 701 707 8692',
   email: 'manchesterchampsuefa@gmail.com',
   emailVerified: true,
-  githubUrl: 'https://github.com/mishca-18',
-  githubHandle: 'github.com/mishca-18',
+  githubUrl: 'https://github.com/Hay-L0',
+  githubHandle: 'github.com/Hay-L0',
   linkedinUrl: '',
+  websiteUrl: 'https://my-portfolio-wine-delta-10.vercel.app',
   resumeUrl: RESUME_PDF_URL,
 };
 
@@ -157,9 +158,9 @@ export const HERO_METAPHOR = {
 
 export const PROJECTS: ProjectEntry[] = [
   {
-    id: 'cochiefy',
+    id: 'coachify',
     index: '01',
-    title: 'Cochiefy',
+    title: 'Coachify',
     subtitle: 'Full-stack career-development platform with Jabari, a RAG-powered AI interview coach',
     discipline: 'Full-Stack · AI Application Development',
     status: 'In Development',
@@ -168,11 +169,11 @@ export const PROJECTS: ProjectEntry[] = [
     image: '/src/assets/images/project_ai_product_1797965467980.jpg',
     imageAlt:
       'Fine art studio photograph of stacked optical glass prisms refracting warm ivory and saturated crimson planes of light',
-    figureCaption: 'Fig. 01 — Editorial representation of Cochiefy’s multi-stage AI interview & career pipeline.',
+    figureCaption: 'Fig. 01 — Editorial representation of Coachify’s multi-stage AI interview & career pipeline.',
     overview:
       'A career-development platform bringing resume creation, AI-assisted cover letters, interview practice, and job-readiness guidance together inside one unified application.',
     motivation:
-      'Job seekers often fragment their preparation across disconnected document tools, generic question banks, and one-off chat prompts. Cochiefy unifies session-aware practice with practical fallback reliability.',
+      'Job seekers often fragment their preparation across disconnected document tools, generic question banks, and one-off chat prompts. Coachify unifies session-aware practice with practical fallback reliability.',
     contribution:
       'Full-Stack & AI Application Developer: designed and implemented the Next.js/TypeScript client, Python FastAPI backend, Jabari RAG interview engine, provider-fallback architecture, and job-insight REST endpoints.',
     features: [
@@ -199,7 +200,7 @@ export const PROJECTS: ProjectEntry[] = [
       'Preserving conversational continuity across multi-turn interview sessions while preventing upstream LLM outages or rate limits from stalling the user mid-interview.',
     tradeoffs:
       'Implemented deterministic predefined-question fallbacks alongside model-provider fallback so session flow remains reliable when an AI provider is unavailable, and scoped job-insight views explicitly as simulated guidance during active development.',
-    repoUrl: 'https://github.com/mishca-18',
+    repoUrl: 'https://github.com/Hay-L0/Coachify',
     verificationNote:
       'Active development project documented directly from Umar Fadahunsi’s resume. Job-insight guidance is explicitly presented as simulated data.',
   },
@@ -236,15 +237,15 @@ export const PROJECTS: ProjectEntry[] = [
       'Designing clean UX boundaries between public discovery and multi-role administration so student contributors, reviewers, and admins each see only their authorized workflows.',
     tradeoffs:
       'Adopted Supabase and database-driven role policies over a custom standalone auth server to accelerate secure administrative workflow development while keeping PostgreSQL as the single source of truth.',
-    repoUrl: 'https://github.com/mishca-18',
+    repoUrl: 'https://github.com/Hay-L0',
     verificationNote:
       'Active development project documented directly from Umar Fadahunsi’s resume.',
   },
   {
     id: 'hpe-rest-service',
     index: '03',
-    title: 'Employee-Record REST Service',
-    subtitle: 'Spring Boot JSON API endpoints & data models developed during HPE internship',
+    title: 'Spring Boot Employee Management System',
+    subtitle: 'RESTful employee-record management service with structured JSON responses & data models',
     discipline: 'Backend Systems · Java & Spring Boot',
     status: 'In Development',
     year: '2026',
@@ -254,11 +255,11 @@ export const PROJECTS: ProjectEntry[] = [
       'Macro studio photograph of precision-milled dark charcoal aluminum fins and circuit geometry with a crimson edge light',
     figureCaption: 'Fig. 03 — Editorial plate representing structured REST service architecture and data modeling.',
     overview:
-      'Enterprise backend service work carried out as a Software Engineering Intern at Hewlett Packard Enterprise, extending a Java Spring Boot REST API for employee-record management.',
+      'Enterprise backend service work carried out as a Software Engineering Intern at Hewlett Packard Enterprise (HPE), developing a RESTful employee-record management service with Java Spring Boot.',
     motivation:
       'Reliable internal platforms rely on clear JSON contracts, well-structured data models, and repeatable client-to-service verification before shipping.',
     contribution:
-      'Software Engineering Intern (Jun 2026 – Present): extending GET and POST request flows, implementing JSON API endpoints and data models, and verifying client-to-service request/response behaviour.',
+      'Backend Developer / Software Engineering Intern (Dec 2026 – Present): implementing GET and POST API flows, structured JSON endpoints and data models, and validating client-to-service request/response behaviour.',
     features: [
       { label: 'Spring Boot REST service extensions for GET & POST flows', state: 'In Development' },
       { label: 'JSON-based API endpoints and structured employee data models', state: 'In Development' },
@@ -308,7 +309,8 @@ export const PROJECTS: ProjectEntry[] = [
       'Combining interactive zoom/drag orbital exploration and scroll-linked 3D separation without interfering with normal browser scrolling or readability on mobile devices.',
     tradeoffs:
       'Used layered HTML, CSS 3D transforms, and crisp inline vector graphics rather than WebGL/Three.js to keep bundle size small, typography razor sharp at all DPIs, and reduced-motion fallbacks seamless.',
-    repoUrl: 'https://github.com/mishca-18',
+    liveUrl: 'https://my-portfolio-wine-delta-10.vercel.app',
+    repoUrl: 'https://github.com/Hay-L0',
     verificationNote: 'Completed and live in this application.',
   },
 ];
@@ -348,8 +350,8 @@ export const EXPERIENCE_LEDGER: ExperienceItem[] = [
   {
     index: '01',
     role: 'Software Engineering Intern',
-    organisation: 'Hewlett Packard Enterprise',
-    period: 'Jun 2026 – Present',
+    organisation: 'Hewlett Packard Enterprise (HPE)',
+    period: 'Dec 2026 – Present',
     summary:
       'Contributing to enterprise backend service development for employee-record management using Java and Spring Boot.',
     responsibilities: [
@@ -361,7 +363,7 @@ export const EXPERIENCE_LEDGER: ExperienceItem[] = [
     index: '02',
     role: 'Frontend Engineer Intern',
     organisation: 'KRAVE',
-    period: 'Sep 2025 – Nov 2025',
+    period: 'Sep 2026 – Nov 2026',
     summary:
       'Built responsive web product interfaces focused on clarity and cross-device consistency for students and business owners.',
     responsibilities: [
@@ -386,7 +388,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     size: 56,
     accent: '#FFFFFF',
     summary: 'Primary library for building maintainable component-based user interfaces across web products.',
-    usedIn: ['Cochiefy', 'The 5th Avenue', 'Editorial Portfolio'],
+    usedIn: ['Coachify', 'The 5th Avenue', 'Editorial Portfolio'],
     relatedProjectId: 'editorial-engineering-portfolio',
   },
   {
@@ -398,7 +400,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     size: 54,
     accent: '#F4F1EA',
     summary: 'Full-stack React framework used for responsive product interfaces, routing, and administrative dashboards.',
-    usedIn: ['KRAVE', 'Cochiefy', 'The 5th Avenue'],
+    usedIn: ['KRAVE', 'Coachify', 'The 5th Avenue'],
     relatedProjectId: 'the-5th-avenue',
   },
   {
@@ -410,7 +412,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     size: 52,
     accent: '#D91E18',
     summary: 'Typed foundation ensuring predictable API contracts, safer component refactoring, and reliable state flows.',
-    usedIn: ['Cochiefy', 'The 5th Avenue', 'Editorial Portfolio'],
+    usedIn: ['Coachify', 'The 5th Avenue', 'Editorial Portfolio'],
     relatedProjectId: 'the-5th-avenue',
   },
   {
@@ -436,8 +438,8 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     size: 54,
     accent: '#F4F1EA',
     summary: 'Core language for AI backend orchestration, retrieval pipelines, and structured API services.',
-    usedIn: ['Cochiefy (Jabari AI)'],
-    relatedProjectId: 'cochiefy',
+    usedIn: ['Coachify (Jabari AI)'],
+    relatedProjectId: 'coachify',
   },
   {
     id: 'fastapi',
@@ -448,8 +450,8 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     size: 52,
     accent: '#D91E18',
     summary: 'High-speed Python framework powering REST APIs, RAG session context, and interview fallback flows.',
-    usedIn: ['Cochiefy (Jabari AI)'],
-    relatedProjectId: 'cochiefy',
+    usedIn: ['Coachify (Jabari AI)'],
+    relatedProjectId: 'coachify',
   },
   {
     id: 'springboot',
@@ -484,8 +486,8 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     size: 54,
     accent: '#D91E18',
     summary: 'Retrieval-augmented generation pipelines grounding LLM responses inside session context and fallback guards.',
-    usedIn: ['Cochiefy (Jabari AI)', 'Microsoft Learn AI'],
-    relatedProjectId: 'cochiefy',
+    usedIn: ['Coachify (Jabari AI)', 'Microsoft Learn AI'],
+    relatedProjectId: 'coachify',
   },
   {
     id: 'gemini',
@@ -496,8 +498,8 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     size: 52,
     accent: '#FFFFFF',
     summary: 'Model integration powering interview prompt generation, follow-ups, and resilient provider fallbacks.',
-    usedIn: ['Cochiefy'],
-    relatedProjectId: 'cochiefy',
+    usedIn: ['Coachify'],
+    relatedProjectId: 'coachify',
   },
   {
     id: 'postgresql',
@@ -508,7 +510,7 @@ export const ORBIT_SKILLS: OrbitSkill[] = [
     size: 54,
     accent: '#F4F1EA',
     summary: 'Primary relational database anchoring structured records, editorial content, and role-governed data.',
-    usedIn: ['Cochiefy', 'The 5th Avenue'],
+    usedIn: ['Coachify', 'The 5th Avenue'],
     relatedProjectId: 'the-5th-avenue',
   },
   {

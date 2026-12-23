@@ -61,7 +61,7 @@ export function ProjectsSection({
             <span key={idx} className="inline-flex items-center gap-10">
               <span>Selected Work</span>
               <span className="text-[#D91E18]">+</span>
-              <span>Cochiefy</span>
+              <span>Coachify</span>
               <span className="text-[#D91E18]">+</span>
               <span>The 5th Avenue</span>
               <span className="text-[#D91E18]">+</span>
