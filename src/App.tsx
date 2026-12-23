@@ -9,6 +9,7 @@ import { NavigationRail } from './components/NavigationRail';
 import { HeroInstallation } from './components/HeroInstallation';
 import { ProjectsSection } from './components/ProjectsSection';
 import { PracticeSection } from './components/PracticeSection';
+import { ChapterCurtain } from './components/ChapterCurtain';
 import { ExperienceToolboxSection } from './components/ExperienceToolboxSection';
 import { AboutContactSection } from './components/AboutContactSection';
 
@@ -51,6 +52,7 @@ export default function App() {
           onClearExternalProject={clearExternalProject}
         />
         <PracticeSection />
+        <ChapterCurtain />
         <ExperienceToolboxSection onOpenProject={handleOpenProjectFromSkill} />
         <AboutContactSection />
       </main>

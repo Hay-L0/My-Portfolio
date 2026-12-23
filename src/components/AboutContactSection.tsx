@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createTimeline } from 'animejs';
 import {
   Call,
   Copy,
@@ -9,15 +10,127 @@ import {
   TickCircle,
 } from 'iconsax-reactjs';
 import { EDUCATION, IDENTITY } from '../data/portfolio';
-import { registerSectionReveals } from '../utils/motion';
+import { attachScrollScrub, prefersReducedMotion, registerSectionReveals } from '../utils/motion';
 import { MonogramUF } from './MonogramUF';
+
+const QUOTE_WORDS: Array<{ text: string; accent?: boolean }> = [
+  { text: '“Maintainable', accent: true },
+  { text: 'implementation' },
+  { text: 'and' },
+  { text: 'practical', accent: true },
+  { text: 'user' },
+  { text: 'experiences' },
+  { text: 'belong' },
+  { text: 'to' },
+  { text: 'the' },
+  { text: 'same' },
+  { text: 'craft.”', accent: true },
+];
 
 export function AboutContactSection() {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const aboutRef = useRef<HTMLElement | null>(null);
+  const quoteRef = useRef<HTMLQuoteElement | null>(null);
+  const quoteRuleRef = useRef<HTMLDivElement | null>(null);
+  const contactRef = useRef<HTMLElement | null>(null);
+  const shutterRef = useRef<HTMLDivElement | null>(null);
+  const watermarkRef = useRef<HTMLDivElement | null>(null);
+  const contactHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     return registerSectionReveals(containerRef.current);
+  }, []);
+
+  // About Monograph: word-by-word editorial ink sweep across the pull-quote
+  useEffect(() => {
+    if (prefersReducedMotion() || !aboutRef.current || !quoteRef.current) return;
+
+    const words = Array.from(quoteRef.current.querySelectorAll<HTMLElement>('[data-quote-word]'));
+    const tl = createTimeline({
+      autoplay: false,
+      defaults: { ease: 'linear' },
+    });
+
+    if (quoteRuleRef.current) {
+      tl.add(quoteRuleRef.current, { scaleX: [0.05, 1], duration: 920 }, 0);
+    }
+
+    words.forEach((word, idx) => {
+      const isAccent = word.dataset.accent === 'true';
+      const start = Math.round((idx / Math.max(1, words.length)) * 760);
+      tl.add(
+        word,
+        {
+          opacity: [0.22, 1],
+          translateY: [8, 0],
+          color: isAccent ? ['#57544F', '#D91E18'] : ['#8A867E', '#141413'],
+          duration: 210,
+        },
+        start
+      );
+    });
+
+    return attachScrollScrub(quoteRef.current, tl, {
+      startViewportRatio: 0.92,
+      endViewportRatio: 0.36,
+      damping: 0.16,
+    });
+  }, []);
+
+  // Contact Closing: stepped crimson shutter slide + monumental watermark glide
+  useEffect(() => {
+    if (prefersReducedMotion() || !contactRef.current) return;
+
+    const tl = createTimeline({
+      autoplay: false,
+      defaults: { ease: 'linear' },
+    });
+
+    if (shutterRef.current) {
+      tl.add(
+        shutterRef.current,
+        {
+          translateX: [96, 0],
+          translateY: [64, 0],
+          scale: [0.92, 1],
+          opacity: [0.55, 0.92],
+          duration: 900,
+        },
+        0
+      );
+    }
+
+    if (watermarkRef.current) {
+      tl.add(
+        watermarkRef.current,
+        {
+          translateX: [-60, 44],
+          opacity: [0.02, 0.06],
+          duration: 1000,
+        },
+        0
+      );
+    }
+
+    if (contactHeadingRef.current) {
+      tl.add(
+        contactHeadingRef.current,
+        {
+          scale: [0.94, 1],
+          translateY: [26, 0],
+          opacity: [0.65, 1],
+          duration: 680,
+        },
+        40
+      );
+    }
+
+    return attachScrollScrub(contactRef.current, tl, {
+      startViewportRatio: 0.96,
+      endViewportRatio: 0.35,
+      damping: 0.14,
+    });
   }, []);
 
   const handleCopyEmail = async () => {
@@ -39,6 +152,7 @@ export function AboutContactSection() {
       {/* ABOUT MONOGRAPH */}
       <section
         id="about"
+        ref={aboutRef}
         aria-labelledby="about-heading"
         className="bg-[#F4F1EA] py-16 text-[#141413] sm:py-20"
       >
@@ -85,9 +199,33 @@ export function AboutContactSection() {
               <p>
                 Currently pursuing a B.Tech. in Computer Science at {EDUCATION.institution} while contributing to backend REST services as a Software Engineering Intern at Hewlett Packard Enterprise, I balance enterprise engineering fundamentals with hands-on full-stack product builds like Coachify and The 5th Avenue.
               </p>
-              <blockquote className="border-y border-[#141413]/15 py-5 font-serif text-xl italic leading-snug text-[#141413] sm:text-2xl">
-                “Maintainable implementation and practical user experiences belong to the same craft.”
-              </blockquote>
+
+              {/* Scroll-Scrubbed Word-by-Word Ink Sweep Pull Quote */}
+              <div className="relative border-y border-[#141413]/15 py-6">
+                <div
+                  ref={quoteRuleRef}
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[2px] origin-left bg-[#D91E18] will-change-transform"
+                  style={{ transform: 'scaleX(0.05)' }}
+                />
+                <blockquote
+                  ref={quoteRef}
+                  className="flex flex-wrap gap-x-2 gap-y-1 font-serif text-xl italic leading-snug sm:text-2xl lg:text-[26px]"
+                >
+                  {QUOTE_WORDS.map((word, idx) => (
+                    <span
+                      key={`${word.text}-${idx}`}
+                      data-quote-word
+                      data-accent={word.accent ? 'true' : 'false'}
+                      className={`inline-block will-change-transform ${
+                        word.accent ? 'font-medium text-[#D91E18]' : 'text-[#141413]'
+                      }`}
+                    >
+                      {word.text}
+                    </span>
+                  ))}
+                </blockquote>
+              </div>
             </div>
           </div>
         </div>
@@ -96,26 +234,39 @@ export function AboutContactSection() {
       {/* CONTACT CLOSING COMPOSITION */}
       <section
         id="contact"
+        ref={contactRef}
         aria-labelledby="contact-heading"
         className="relative overflow-hidden border-t border-white/12 bg-[#111111] py-16 text-white sm:py-24"
       >
+        {/* Monumental counter-parallax UF watermark */}
         <div
+          ref={watermarkRef}
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-0 h-[55%] w-[34%] bg-[#D91E18] opacity-90 lg:w-[28%]"
+          className="pointer-events-none absolute -top-10 left-0 select-none font-display text-[clamp(10rem,28vw,24rem)] font-bold leading-none tracking-[-0.06em] text-white opacity-[0.04] will-change-transform"
+        >
+          UF
+        </div>
+
+        {/* Scroll-closing stepped crimson shutter */}
+        <div
+          ref={shutterRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 right-0 h-[55%] w-[34%] bg-[#D91E18] opacity-90 will-change-transform lg:w-[28%]"
           style={{
             clipPath: 'polygon(22% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 34%, 22% 34%)',
           }}
         />
 
         <div className="relative z-10 mx-auto max-w-[1320px] px-6 sm:px-10 lg:px-16">
-          <div data-reveal="push" className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="font-mono text-xs tabular-nums text-[#D91E18]">
                 07 · Contact
               </p>
               <h2
+                ref={contactHeadingRef}
                 id="contact-heading"
-                className="heading-balance mt-2.5 font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white"
+                className="heading-balance mt-2.5 font-display text-[clamp(2.2rem,4.6vw,4.2rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white will-change-transform"
               >
                 Open to thoughtful engineering work and remote collaboration.
               </h2>

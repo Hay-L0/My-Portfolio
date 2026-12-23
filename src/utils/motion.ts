@@ -193,3 +193,95 @@ export function playStaggerEntrance(elements: Element[] | NodeListOf<Element>, o
     ease: EDITORIAL_EASE,
   });
 }
+
+export interface ScrollScrubOptions {
+  /** Offset ratio where progress reaches 0 (default 0.92 = when top enters lower viewport) */
+  startViewportRatio?: number;
+  /** Offset ratio where progress reaches 1 (default 0.25 = when element reaches upper viewport) */
+  endViewportRatio?: number;
+  /** Use bottom of element reaching endViewportRatio instead of element top */
+  spanElementHeight?: boolean;
+  /** Smoothing factor per frame (0.1–0.28, default 0.16) */
+  damping?: number;
+  /** Optional callback receiving normalized 0..1 smoothed progress */
+  onProgress?: (progress: number) => void;
+}
+
+/**
+ * Links any paused Anime.js v5 timeline or animation directly to viewport scroll
+ * using smooth rAF damping. Immune to iframe/sticky observer edge cases.
+ */
+export function attachScrollScrub(
+  triggerEl: HTMLElement | null,
+  playable: { seek: (time: number) => unknown; duration?: number; revert?: () => unknown },
+  options: ScrollScrubOptions = {}
+) {
+  if (!triggerEl || prefersReducedMotion()) return () => {};
+
+  const {
+    startViewportRatio = 0.9,
+    endViewportRatio = 0.22,
+    spanElementHeight = false,
+    damping = 0.16,
+    onProgress,
+  } = options;
+
+  const totalDuration = playable.duration || 1000;
+  let targetProgress = 0;
+  let currentProgress = 0;
+  let rafId = 0;
+
+  const compute = () => {
+    const rect = triggerEl.getBoundingClientRect();
+    const vh = window.innerHeight || 1;
+    const startY = vh * startViewportRatio;
+    const endY = vh * endViewportRatio;
+    const travel = spanElementHeight
+      ? Math.max(1, startY - endY + rect.height * 0.65)
+      : Math.max(1, startY - endY);
+    const raw = (startY - rect.top) / travel;
+    return Math.max(0, Math.min(1, raw));
+  };
+
+  const apply = (p: number) => {
+    playable.seek(totalDuration * p);
+    onProgress?.(p);
+  };
+
+  const tick = () => {
+    const delta = targetProgress - currentProgress;
+    if (Math.abs(delta) < 0.0005) {
+      currentProgress = targetProgress;
+      apply(currentProgress);
+      rafId = 0;
+      return;
+    }
+    currentProgress += delta * damping;
+    apply(currentProgress);
+    rafId = window.requestAnimationFrame(tick);
+  };
+
+  const schedule = () => {
+    targetProgress = compute();
+    if (!rafId) rafId = window.requestAnimationFrame(tick);
+  };
+
+  targetProgress = compute();
+  currentProgress = targetProgress;
+  apply(currentProgress);
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+
+  return () => {
+    if (rafId) window.cancelAnimationFrame(rafId);
+    window.removeEventListener('scroll', schedule);
+    window.removeEventListener('resize', schedule);
+    try {
+      playable.revert?.();
+    } catch {
+      // Safe cleanup
+    }
+  };
+}
+

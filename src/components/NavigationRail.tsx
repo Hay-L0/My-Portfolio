@@ -189,11 +189,36 @@ export function NavigationRail() {
             )}
           </button>
 
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center gap-2.5">
+            {/* Live scroll-synchronized rotating azimuth dial */}
+            <svg
+              viewBox="0 0 36 36"
+              aria-hidden="true"
+              className="h-9 w-9"
+              style={{
+                transform: `rotate(${Math.round(scrollProgress * 360)}deg)`,
+                transition: 'transform 120ms ease-out',
+              }}
+            >
+              <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(244,241,234,0.2)" strokeWidth="1" />
+              <circle
+                cx="18"
+                cy="18"
+                r="15"
+                fill="none"
+                stroke="#D91E18"
+                strokeWidth="1.8"
+                strokeDasharray="94.25"
+                strokeDashoffset={94.25 * (1 - scrollProgress)}
+                transform="rotate(-90 18 18)"
+              />
+              <line x1="18" y1="2" x2="18" y2="8" stroke="#D91E18" strokeWidth="1.8" />
+              <circle cx="18" cy="18" r="2" fill="#F4F1EA" />
+            </svg>
             <span className="font-mono text-[11px] font-medium tabular-nums text-[#F4F1EA]">
               {activeSection.index}
             </span>
-            <div className="relative h-28 w-[2px] bg-white/15" aria-hidden="true">
+            <div className="relative h-24 w-[2px] bg-white/15" aria-hidden="true">
               <div
                 className="absolute left-0 top-0 w-full bg-[#D91E18] transition-transform duration-150 ease-out"
                 style={{
@@ -203,7 +228,9 @@ export function NavigationRail() {
                 }}
               />
             </div>
-            <span className="font-mono text-[10px] tabular-nums text-[#8A867E]">07</span>
+            <span className="font-mono text-[9px] tabular-nums text-[#8A867E]">
+              {Math.round(scrollProgress * 360)}°
+            </span>
           </div>
         </div>
 
